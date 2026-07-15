@@ -1,0 +1,1382 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVU_MY_EXAM_TIC</title>
+    <style>
+        :root {
+            --primary-color: #2d460b;
+            --secondary-color: #29771c;
+            --accent-color: #2e7d32;
+            --bg-color: #fbf7e0;
+            --card-bg: white;
+            --text-color: black;
+            --text-muted: #1a1919;
+            --box-shadow: #462626;
+            --transition: transform 0.3s ease, box-shadow 0.3s ease;
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Times New Roman', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+            header h1 {
+                margin: 0 0 10px 0;
+                font-size: 28px;
+            }
+
+            header p {
+                margin: 0;
+                color: #d1e1ec;
+                font-size: 16px;
+            }
+
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+            .page.active {
+                display: block;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-container {
+            max-width: 550px;
+            margin: 50px auto;
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-top: 10px solid #76801b;
+        }
+
+            .welcome-container h2 {
+                color: var(--primary-color);
+                margin-top: 0;
+            }
+
+            .welcome-container p {
+                color: var(--text-muted);
+                line-height: 1.8;
+                font-size: 16px;
+            }
+
+            .welcome-container h2 {
+                color: var(--primary-color);
+                margin-top: 0;
+            }
+
+            .welcome-container p {
+                color: var(--text-muted);
+                line-height: 1.8;
+                font-size: 16px;
+            }
+
+        .start-btn {
+            display: inline-block;
+            background-color: #560606;
+            color: white;
+            text-decoration: none;
+            padding: 12px 35px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+            .start-btn:hover {
+                background-color: var(--primary-color);
+                transform: translateY(-2px);
+            }
+
+
+        .section-title {
+            margin-top: 40px;
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+
+        .grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 20px auto 50px auto;
+            padding: 0 15px;
+        }
+
+        .subject-card {
+            background: var(--card-bg);
+            width: 260px;
+            margin: 15px;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 4px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .subject-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            }
+
+            .subject-card h3 {
+                color: var(--primary-color);
+                margin: 0 0 10px 0;
+                font-size: 22px;
+            }
+
+            .subject-card p {
+                color: var(--text-muted);
+                font-size: 14px;
+                margin-bottom: 20px;
+                flex-grow: 1;
+                line-height: 1.5;
+            }
+
+        .btn-select {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+            .btn-select:hover {
+                background-color: var(--secondary-color);
+            }
+
+        .quiz-container {
+            max-width: 700px;
+            background: var(--card-bg);
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            border-top: 6px solid var(--secondary-color);
+            text-align: right;
+        }
+
+            .quiz-container h2 {
+                color: var(--primary-color);
+                text-align: center;
+                margin-top: 0;
+            }
+
+        #subject-title {
+            color: var(--secondary-color);
+            background: #eef7fc;
+            padding: 2px 10px;
+            border-radius: 4px;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #030005;
+            margin-bottom: 15px;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .options-list li {
+                margin-bottom: 12px;
+            }
+
+            .options-list label {
+                display: flex;
+                align-items: center;
+                background: #f9f9f9;
+                padding: 12px 15px;
+                border: 1px solid #e6e6e6;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+                .options-list label:hover {
+                    background: #f0f6fa;
+                    border-color: var(--secondary-color);
+                }
+
+            .options-list input[type="radio"] {
+                margin-left: 12px;
+                transform: scale(1.2);
+                cursor: pointer;
+            }
+
+            .options-list label.correct-answer {
+                background-color: var(--correct-color) !important;
+                border-color: #2e7d32 !important;
+                color: var(--correct-text) !important;
+                font-weight: bold;
+            }
+
+            .options-list label.wrong-answer {
+                background-color: var(--wrong-color) !important;
+                border-color: #ff002f !important;
+                color: var(--wrong-text) !important;
+            }
+
+        .btn-action {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+            .btn-action:hover {
+                background-color: var(--secondary-color);
+            }
+
+        .result-box {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #e7f7ee;
+            border: 1px solid #c3ebd4;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #5a5a5a;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            .back-link:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SVU_EXAM_HELPER</h1>
+        <p>ليس مجرد اختبار، بل تحدٍّ وطريقة تعلم مبتكرة</p>
+    </header>
+
+    <div id="page-welcome" class="page active">
+        <div class="welcome-container">
+            <h2>مساعد الطالب في  الامتحان</h2>
+            <p>تم بناء هذه المنصة لمساعدة طلاب معهد تقانة الحاسوب في مراجعة وحل أسئلة الدورات السابقة، حيث يقدم لك النظام تصحيحاً فورياً لإجاباتك.</p>
+            <button class="start-btn" onclick="navigateTo('page-subjects')">ابدأ الآن</button>
+        </div>
+    </div>
+
+    <div id="page-subjects" class="page">
+        <h2 class="section-title">اختر مادة لتبدأ الاختبار</h2>
+        <div class="grid-container" id="subjects-grid"></div>
+    </div>
+
+    <div id="page-quiz" class="page">
+        <div class="quiz-container">
+            <h2 id="quiz-heading">اختبار محاكاة مادة: <span id="subject-title">...</span></h2>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+            <form id="quiz-form">
+                <div id="questions-container"></div>
+                <button type="submit" class="btn-action" id="submit-btn">إنهاء الاختبار وعرض النتيجة</button>
+            </form>
+            <div id="result" class="result-box"></div>
+            <center><a class="back-link" onclick="navigateTo('page-subjects')">العودة لصفحة المواد الرئيسية</a></center>
+        </div>
+    </div>
+
+    <script>
+        const questionsBank = {
+            "GBS102": [
+                { q: "ما هي الوحدة الأساسية لقياس البيانات في الحاسوب؟", options: ["بايت (Byte)", "متر", "كيلو غرام"], answer: 0 },
+                { q: "تواصل الإنسان يعتبر بسيطاً ويتم وظيفياً وعقلياً (إدراكياً)؟", options: ["صح", "خطأ"], answer: 1 },
+                { q: "عند إلقاء المحاضرات على الجمهور يكون شكل التواصل من الشكل الحسي؟", options: ["صح", "خطأ"], answer: 1 },
+                { q: "لا يوجد فرق بين مفهومي التواصل والاتصال؟", options: ["صح", "خطأ"], answer: 1 },
+                { q: "ميز أبراهام ماسلو الإنسان الطموح وغير الطموح بوجود الثقة وتحقيق الذات؟", options: ["صح", "خطأ"], answer: 0 },
+                { q: "أحد هذه العناصر ليس من عناصر الاتصال الأساسية:", options: ["الجمهور", "المرسل", "الرسالة", "الوسيلة"], answer: 0 },
+                { q: "قبل بداية لغة التخاطب بين البشر، كانت إشارات الدخان من وسائل الإنذار من الخطر؟", options: ["صح", "خطأ"], answer: 0 },
+                { q: "أحد هذه الحاجات تتبع للمستوى الثالث (الحاجات الاجتماعية) من هرم ماسلو؟", options: ["حاجات الأمان", "حاجة تحقيق الذات", "حاجات الحب والانتماء"], answer: 2 },
+                { q: "عند حدوث خلل في ترميز أو فك ترميز الرسالة يكون هذا النوع من الخلل:", options: ["الفشل", "التشوه", "الانقطاع"], answer: 1 },
+                { q: "من المهارات التي تساعد في إتقان الاستماع الفعال:", options: ["إعادة الصياغة", "طرح الأسئلة", "تجنب المقاطعة", "كل ما سبق صحيح"], answer: 3 },
+                { q: "يعتبر فرك العين في لغة الجسد دليلاً على أحد المدلولات التالية:", options: ["الخوف", "الشك أو عدم التصديق", "الحزن"], answer: 1 },
+                { q: "يعتبر التشويش النفسي أو الذهني خللاً داخلياً في عملية التواصل:", options: ["صح", "خطأ"], answer: 0 },
+                { q: "وفقاً لبيتر هارتلر، يتضمن الاتصال الشخصي:", options: ["مواجهة مباشرة وجهاً لوجه وتفاعلاً لفظياً وغير لفظي", "اتصالاً جماهيرياً واسعاً", "إرسال رسائل نصية فقط"], answer: 0 }
+            ],
+            "IPG202": [
+                { q: "ما هو الترتيب الصحيح لمراحل حل المشكلات برمجياً؟", options: ["كتابة الكود -> تحليل المشكلة -> اختبار البرنامج", "تحليل المشكلة -> تصميم الخوارزمية -> كتابة الكود -> الاختبار", "تصميم الخوارزمية -> اختبار البرنامج -> تحليل المشكلة"], answer: 1 },
+                { q: "ما هو المصطلح الذي يطلق على تمثيل خطوات الحل برمجياً باستخدام أشكال هندسية؟", options: ["المخطط الانسيابي (Flowchart)", "التعليمات البرمجية (Source Code)", "شفرة الوصف الزائف (Pseudocode)"], answer: 0 },
+                { q: "ماذا يسمى الخطأ الذي يحدث عند انتهاك قواعد اللغة البرمجية مثل نسيان الفاصلة المنقوطة؟", options: ["خطأ أثناء التشغيل (Runtime Error)", "خطأ منطقي (Logical Error)", "خطأ في القواعد (Syntax Error)"], answer: 2 },
+                { q: "أي من الأشكال التالية يستخدم لتمثيل عملية اتخاذ القرار (Decision) في المخطط الانسيابي؟", options: ["المستطيل", "المعين", "المتوازي أضلاع"], answer: 1 },
+                { q: "ما هي نتيجة تنفيذ العملية التالية بناءً على أولويات العمليات الحسابية: 5 + 3 * 2 ؟", options: ["16", "11", "10"], answer: 1 },
+                { q: "ما هو حجم نوع البيانات الصحيح (int) غالباً في معظم الأنظمة الحديثة؟", options: ["1 Byte", "2 Bytes", "4 Bytes"], answer: 2 },
+                { q: "أي مما يلي يعتبر طريقة صحيحة لتعريف ثابت (Constant) لا تتغير قيمته أثناء تشغيل البرنامج؟", options: ["const float PI = 3.14;", "float PI = 3.14;", "constant float PI = 3.14;"], answer: 0 },
+                { q: "إذا كانت x = 5، فما هي قيمة x و y بعد تنفيذ السطر التالي: y = ++x; ؟", options: ["x = 5, y = 6", "x = 6, y = 6", "x = 6, y = 5"], answer: 1 },
+                { q: "ما هي مخرجات كود الفحص التالي: int x = 10; if(x > 5) cout << \"A\"; else if(x > 8) cout << \"B\"; else cout << \"C\";", options: ["A", "AB", "AC"], answer: 0 },
+                { q: "ما هو نوع البيانات الذي لا يمكن استخدامه كشرط فحص داخل جملة switch التبديلية؟", options: ["char (الحروف)", "int (الأعداد الصحيحة)", "float (الأعداد العشرية)"], answer: 2 },
+                { q: "ما هي الحالة التلقائية التي يتم تنفيذها في جملة switch إذا لم تطابق أي من الحالات المذكورة؟", options: ["else", "default", "break"], answer: 1 },
+                { q: "ما هي نتيجة التعبير المنطقي التالي: (5 > 3) && (2 > 4) ؟", options: ["true", "false", "خطأ في القواعد (Syntax Error)"], answer: 1 },
+                { q: "كم عدد المرات التي ستطبع فيها حلقة التكرار التالية كلمة 'Hello'؟ for(int i=0; i<5; i++)", options: ["4 مرات", "5 مرات", "6 مرات"], answer: 1 },
+                { q: "ماذا يحدث إذا لم نقم بوضع شرط لتحديث متغير العداد (Counter) داخل حلقة while؟", options: ["تتوقف الحلقة فوراً", "يدخل البرنامج في حلقة تكرار لانهائية (Infinite Loop)", "يحدث خطأ أثناء الترجمة"], answer: 1 },
+                { q: "ما هي مخرجات الكود التالي؟ int i=1; do { cout << i; i++; } while(i < 1);", options: ["لا يطبع شيء", "1", "12"], answer: 1 },
+                { q: "تستخدم الكلمة المفتاحية break داخل حلقات التكرار من أجل:", options: ["الخروج من الحلقة بالكامل وإنهاء التكرار", "تخطي الدورة الحالية فقط والانتقال للتالية", "إعادة تشغيل الحلقة من البداية"], answer: 0 },
+                { q: "ماذا يسمى السطر البرمجي الذي يكتب قبل الـ main للإعلان عن وجود الدالة ونوعها؟", options: ["إعلان الدالة (Function Prototype / Declaration)", "تعريف الدالة (Function Definition)", "استدعاء الدالة (Function Call)"], answer: 0 },
+                { q: "ماذا يحدث للمتغيرات المحلية (Local Variables) المعرفة داخل دالة عند انتهاء تنفيذها؟", options: ["تبقى مخزنة في الذاكرة ويمكن استخدامها في الـ main", "يتم حذفها وتدميرها من الذاكرة (Deallocated)", "تتحول تلقائياً إلى متغيرات عامة Global"], answer: 1 },
+                { q: "عند استدعاء دالة وتمرير القيم لها بأسلوب (Pass by Value)، فإن الدالة تعمل على:", options: ["العنوان الأصلي للمتغير في الذاكرة", "نسخة مطابقة من القيم ولا تؤثر على المتغير الأصلي", "مؤشر يشير للمتغير الأصلي"], answer: 1 },
+                { q: "ما هي مخرجات الكود التالي؟ void func(int &a) { a = a + 5; } ... int x = 10; func(x); cout << x;", options: ["10", "5", "15"], answer: 2 },
+                { q: "عند تعريف مصفوفة int numbers;، فإن عناصر هذه المصفوفة يتم تخزينها في الذاكرة بشكل:", options: ["متتالي ومتجاور (Contiguous block)", "مشتت في أماكن عشوائية وغير متصلة", "تعتمد على حجم البيانات المدخلة لاحقاً"], answer: 0 },
+                { q: "ما هي مخرجات الكود التالي؟ int arr[] = {10, 20, 30}; cout << arr;", options: ["10", "20", "30"], answer: 1 },
+                { q: "كيف يمكن الوصول إلى العنصر الموجود في الصف الثاني والعمود الثالث لمصفوفة ثنائية الأبعاد matrix؟", options: ["matrix", "matrix", "matrix(1,2)"], answer: 1 },
+                { q: "ما هو الخطأ الذي يحدث عند محاولة الوصول إلى مؤشر خارج حدود المصفوفة (مثل arr ومساحتها 3)؟", options: ["خطأ في القواعد (Syntax Error)", "خطأ خارج الحدود (Out of Bounds Error)", "تحذير من المترجم فقط (Compiler Warning)"], answer: 1 },
+                { q: "عند تمرير مصفوفة كاملة كمعامل (Argument) إلى دالة، فإنها تمرر تلقائياً بأسلوب:", options: ["التمرير بالقيمة (Pass by Value)", "التمرير بالمرجع / المؤشر (Pass by Reference / Pointer)", "لا يمكن تمرير المصفوفات للدوال مطلقاً"], answer: 1 },
+                { q: "إذا كان ptr مؤشراً يشير إلى المتغير x، فماذا تعني الصيغة *ptr برمجياً؟", options: ["عنوان المتغير x في الذاكرة", "القيمة المخزنة داخل المتغير x (Dereferencing)", "حجم المتغير x بالبايت"], answer: 1 },
+                { q: "ما هي قيمة المخرجات في الكود التالي؟ int x = 7; int *p = &x; x = 12; cout << *p;", options: ["7", "12", "عنوان الذاكرة الخاص بـ x"], answer: 1 },
+                { q: "ما هو المؤشر الذي لا يشير إلى أي مكان في الذاكرة حالياً ويفضل استخدامه لتجنب العناوين العشوائية؟", options: ["المؤشر الفارغ (Void Pointer)", "المؤشر الصفري (Null Pointer)", "المؤشر العشوائي (Wild Pointer)"], answer: 1 },
+                { q: "تستخدم التراكيب (Structure / struct) في البرمجة من أجل:", options: ["تجميع عناصر متعددة من أنواع بيانات مختلفة تحت اسم واحد", "تكرار الكود لعدد محدد من المرات", "تنفيذ العمليات الرياضية المعقدة بسرعة"], answer: 0 },
+                { q: "إذا قمنا بتعريف كائن من نوع struct يسمى student، فما هو الرمز المستخدم للوصول إلى متغيراته الداخلية؟", options: ["الرمز ->", "الرمز *", "الرمز . (Dot Operator)"], answer: 2 }
+            ],
+            "ENGLISH L1": [
+                { q: "Choose the correct academic linker: 'The research lacked funding; ___, it was extended for another year.'", options: ["therefore", "nevertheless", "furthermore"], answer: 1 },
+                { q: "What is the synonym of the academic word 'Analyze'?", options: ["Examine", "Ignore", "Create"], answer: 0 },
+                { q: "Which prefix changes the word 'Graduate' to mean someone who hasn't completed their degree yet?", options: ["Post-", "Under-", "Pre-"], answer: 1 },
+                { q: "Complete the sentence: 'The professor asked us to write an ___ on global warming.'", options: ["essay", "email", "advertisement"], answer: 0 },
+                { q: "What does the abbreviation 'GPA' stand for in universities?", options: ["General Point Average", "Grade Point Average", "Graduation Process Agreement"], answer: 1 },
+                { q: "Choose the correct form: 'The data ___ collected by the research team last semester.'", options: ["was", "were", "is"], answer: 1 },
+                { q: "What is the meaning of 'Plagiarism' in academic writing?", options: ["Copying someone else's work without credit", "Publishing an original paper", "Attending all university lectures"], answer: 0 },
+                { q: "Complete the academic phrase: 'According ___ Smith (2023), the economy is growing.'", options: ["with", "to", "for"], answer: 1 },
+                { q: "What is the opposite of the word 'Objective' in academic research?", options: ["Subjective", "Logical", "Scientific"], answer: 0 },
+                { q: "Choose the correct verb: 'Students must ___ their assignments before Friday.'", options: ["submit", "submission", "submitting"], answer: 0 },
+                { q: "What is a 'Syllabus'?", options: ["A university building", "The outline of a course's topics and rules", "A graduation certificate"], answer: 1 },
+                { q: "Complete the sentence: 'She is doing research to obtain her Master's ___.'", options: ["License", "Degree", "Course"], answer: 1 },
+                { q: "Which word means 'a list of books and articles used in a research paper'?", options: ["Appendix", "Introduction", "Bibliography"], answer: 2 },
+                { q: "Choose the correct preposition: 'The students are highly focused ___ their exams.'", options: ["on", "at", "in"], answer: 0 },
+                { q: "What does 'Hypothesis' mean in a scientific context?", options: ["A proven fact", "A proposed explanation or tentative theory", "The final conclusion of a study"], answer: 1 },
+                { q: "Complete the sentence: 'The university library provides access to online academic ___.'", options: ["journals", "blogs", "novels"], answer: 0 },
+                { q: "Choose the correct conditional form: 'If I study hard, I ___ pass the final exam.'", options: ["would", "will", "am"], answer: 1 },
+                { q: "What is the synonym of 'Significant' in academic texts?", options: ["Important", "Small", "Useless"], answer: 0 },
+                { q: "Which word describes a university lecture that is optional to attend?", options: ["Compulsory", "Elective", "Mandatory"], answer: 1 },
+                { q: "Complete the sentence: 'To get a scholarship, you need to maintain a high level of academic ___.'", options: ["excellence", "excellent", "excellently"], answer: 0 },
+                { q: "Choose the correct connector: '___ the heavy rain, all students attended the seminar.'", options: ["In spite of", "Although", "Because"], answer: 0 },
+                { q: "What is the primary purpose of an 'Abstract' in a research paper?", options: ["To provide detailed references", "To summarize the entire paper briefly", "To introduce the authors' biographies"], answer: 1 },
+                { q: "Complete the sentence: 'The professor gave us constructive ___ on our presentations.'", options: ["feedback", "feedbacks", "feeding"], answer: 0 },
+                { q: "Which verb collocates correctly: 'Students need to ___ a presentation next week.'", options: ["make", "give", "do"], answer: 1 },
+                { q: "What is the meaning of 'To defer an exam'?", options: ["To cancel it permanently", "To fail it", "To postpone it to a later date"], answer: 2 },
+                { q: "Choose the correct passive voice: 'The theory ___ developed in the 19th century.'", options: ["is", "was", "has been"], answer: 1 },
+                { q: "What is a 'Campus'?", options: ["The grounds and buildings of a university", "A student organization", "A type of academic exam"], answer: 0 },
+                { q: "Complete the sentence: 'The results of the survey ___ the previous theories.'", options: ["contradict", "contradiction", "contradictory"], answer: 0 },
+                { q: "Which word means 'the money paid for university instruction'?", options: ["Fees", "Tuition", "Salary"], answer: 1 },
+                { q: "What is the definition of an 'Alumni'?", options: ["Current university students", "Graduates or former students of a university", "The university professors"], answer: 1 }
+            ],
+            "ENGLISH L2": [
+                { q: "Choose the correct past continuous form: 'The scholars ___ the manuscript when the bell rang.'", options: ["were studying", "was studying", "studied"], answer: 0 },
+                { q: "Complete the sentence with the correct preposition: 'The student succeeded ___ passing the final exam.'", options: ["on", "in", "at"], answer: 1 },
+                { q: "What is the antonym of the word 'Ancient' in academic texts?", options: ["Modern", "Old", "Traditional"], answer: 0 },
+                { q: "Choose the correct passive structure: 'The new library ___ by the end of next month.'", options: ["will be completed", "will complete", "is completing"], answer: 0 },
+                { q: "Complete the academic sentence: 'The researcher needs to ___ more evidence to support the theory.'", options: ["gather", "gathering", "gathered"], answer: 0 },
+                { q: "Choose the correct relative pronoun: 'The professor ___ teaches classical Arabic is very knowledgeable.'", options: ["which", "who", "whose"], answer: 1 },
+                { q: "What is the correct plural form of the academic word 'Criterion'?", options: ["Criterions", "Criteria", "Criterias"], answer: 1 },
+                { q: "Choose the correct conditional structure: 'If you memorize the rules, you ___ express yourself better.'", options: ["would", "will", "are"], answer: 1 },
+                { q: "Complete the sentence: 'The student revised his paper ___ avoid making grammatical mistakes.'", options: ["so that", "in order to", "because"], answer: 1 },
+                { q: "Choose the correct present perfect form: 'Many authors ___ valuable books on this science since last century.'", options: ["have written", "has written", "wrote"], answer: 0 },
+                { q: "What does the academic verb 'Clarify' mean?", options: ["To make something clear", "To hide information", "To repeat a mistake"], answer: 0 },
+                { q: "Choose the correct comparative form: 'This grammar reference book is ___ than the old one.'", options: ["usefuler", "more useful", "most useful"], answer: 1 },
+                { q: "Complete the sentence with the correct modal verb: 'Students ___ respect the university regulations.'", options: ["must", "might", "may"], answer: 0 },
+                { q: "Choose the correct word form: 'The teacher praised the student for his ___ answers.'", options: ["logic", "logical", "logically"], answer: 1 },
+                { q: "Complete the sentence: 'The lecture was postponed ___ the teacher was ill.'", options: ["because of", "although", "because"], answer: 2 },
+                { q: "Choose the correct form of the verb: 'The committee decided ___ the meeting until next Tuesday.'", options: ["to postpone", "postponing", "postpone"], answer: 0 },
+                { q: "What is the meaning of the academic term 'Verify'?", options: ["To check if something is true", "To ignore the facts", "To change the topic"], answer: 0 },
+                { q: "Choose the correct pronoun: 'Every student must bring ___ own dictionary to the lecture.'", options: ["their", "his", "they"], answer: 1 },
+                { q: "Complete the sentence: 'The library is a quiet place ___ students can read peacefully.'", options: ["where", "which", "when"], answer: 0 },
+                { q: "Choose the correct past perfect form: 'By the time the professor arrived, the students ___ the text.'", options: ["had read", "have read", "reading"], answer: 0 },
+                { q: "What is the synonym of the word 'Accurate' in scientific research?", options: ["Correct", "Wrong", "Beautiful"], answer: 0 },
+                { q: "Choose the correct gerund form: '___ historical manuscripts requires a lot of patience.'", options: ["To translating", "Translating", "Translate"], answer: 1 },
+                { q: "Complete the sentence: 'The geometric proof was ___ difficult that nobody could solve it.'", options: ["so", "such", "too"], answer: 0 },
+                { q: "Choose the correct passive form: 'The Islamic history exam ___ tomorrow morning.'", options: ["will be held", "will hold", "holds"], answer: 0 },
+                { q: "What is the noun form of the verb 'Educate'?", options: ["Education", "Educational", "Educator"], answer: 0 },
+                { q: "Choose the correct preposition: 'The scientific paper was divided ___ four main sections.'", options: ["into", "in", "with"], answer: 0 },
+                { q: "Complete the sentence: 'The student didn't sleep well, ___ he still passed the exam.'", options: ["yet", "because", "since"], answer: 0 },
+                { q: "Choose the correct form: 'Neither the teacher nor the students ___ present at the hall.'", options: ["was", "were", "is"], answer: 1 },
+                { q: "What does the prefix 'Mis-' mean in words like 'Misunderstand'?", options: ["Wrongly", "Correctly", "Again"], answer: 0 },
+                { q: "Choose the correct adjective form: 'The presentation about the solar system was very ___.'", options: ["informative", "information", "informatively"], answer: 0 },
+                { q: "Complete the sentence: '___ written the article, the researcher submitted it to the journal.'", options: ["Having", "Have", "After to"], answer: 0 },
+                { q: "Choose the correct linking word: 'The experiment failed; ___ the data collected was still useful.'", options: ["however", "therefore", "furthermore"], answer: 0 },
+                { q: "What is the plural form of the word 'Thesis'?", options: ["Theses", "Thesises", "Thesis"], answer: 0 },
+                { q: "Choose the correct conditional form: 'If the book had been available, I ___ it yesterday.'", options: ["would buy", "would have bought", "will buy"], answer: 1 },
+                { q: "Complete the sentence: 'The student was rewarded for his outstanding academic ___.'", options: ["achievement", "achieve", "achieved"], answer: 0 }
+            ],
+
+            "ENGLISH L3": [
+                { q: "Choose the correct inversion structure: 'Seldom ___ such a well-documented historical analysis.'", options: ["have I read", "I have read", "had I readed"], answer: 0 },
+                { q: "Complete the sentence with the correct subjunctive form: 'It is essential that every researcher ___ the source accurately.'", options: ["cite", "cites", "cited"], answer: 0 },
+                { q: "What is the academic meaning of the verb 'Evaluate'?", options: ["To judge the value or quality of something", "To copy directly without thinking", "To ignore scientific facts"], answer: 0 },
+                { q: "Choose the correct advanced passive form: 'The manuscript is reported ___ by scholars in the tenth century.'", options: ["to have been written", "to be written", "having been written"], answer: 0 },
+                { q: "Complete the sentence with the correct participle clause: '___ the data thoroughly, the committee approved the study.'", options: ["Having examined", "Examined", "Have examined"], answer: 0 },
+                { q: "Choose the correct relative structure: 'The mechanism ___ the device operates remains complex.'", options: ["by which", "which", "whereby"], answer: 0 },
+                { q: "What is the correct plural form of the academic word 'Phenomenon'?", options: ["Phenomena", "Phenomenons", "Phenomenas"], answer: 0 },
+                { q: "Choose the correct mixed conditional: 'If he had completed the grammar course last year, he ___ the exam today.'", options: ["would pass", "would have passed", "will pass"], answer: 0 },
+                { q: "Complete the sentence: 'The professor spoke clearly ___ there should be any misunderstanding.'", options: ["lest", "unless", "in case of"], answer: 0 },
+                { q: "Choose the correct future perfect continuous form: 'By next December, the linguist ___ classical texts for five years.'", options: ["will have been studying", "will be studying", "has been studying"], answer: 0 },
+                { q: "What does the academic term 'Empirical evidence' mean?", options: ["Information acquired by observation or experiment", "Theoretical concepts without proof", "Personal opinions and feelings"], answer: 0 },
+                { q: "Choose the correct advanced linker: 'The hypothesis was rejected, ___ it provided a basis for future research.'", options: ["albeit", "nevertheless", "furthermore"], answer: 1 },
+                { q: "Complete the sentence: 'No sooner had the lecture commenced ___ the electricity went out.'", options: ["than", "when", "then"], answer: 0 },
+                { q: "Choose the correct word form: 'The logic behind this scientific theorem is completely ___.'", options: ["irrefutable", "refute", "irrefutably"], answer: 0 },
+                { q: "Complete the sentence: 'The student was granted a scholarship ___ his exceptional academic merits.'", options: ["by virtue of", "in spite of", "with regard to"], answer: 0 },
+                { q: "Choose the correct perfect gerund: 'The researcher apologized for not ___ the bibliography earlier.'", options: ["having updated", "update", "have updated"], answer: 0 },
+                { q: "What is the definition of the academic word 'Synthesize'?", options: ["To combine different ideas to create a new one", "To divide a text into small parts", "To simplify complex terms"], answer: 0 },
+                { q: "Choose the correct adverbial suffix meaning: 'The text must be read crosswise.' What does 'crosswise' mean?", options: ["In the direction or manner of a cross", "Without crossing anything", "Before crossing"], answer: 0 },
+                { q: "Complete the sentence: '___ did the student fail the grammar exam, but he also missed the essay.'", options: ["Not only", "Hardly", "Scarcely"], answer: 0 },
+                { q: "Choose the correct advanced modal: 'The ancient scroll is missing; someone ___ misplaced it during relocation.'", options: ["must have", "should have", "ought to"], answer: 0 },
+                { q: "What is the antonym of the word 'Vague' in scientific papers?", options: ["Precise", "Unclear", "General"], answer: 0 },
+                { q: "Choose the correct cleft sentence: '___ the rigorous proof that convinced the mathematics faculty.'", options: ["It was", "What was", "There was"], answer: 0 },
+                { q: "Complete the sentence: 'The scientific laws are applicable to all samples, ___ of their origin.'", options: ["regardless", "regarding", "regardful"], answer: 0 },
+                { q: "Choose the correct passive infinitive: 'These linguistic patterns need ___ with greater attention.'", options: ["to be analyzed", "analyzing", "to analyze"], answer: 0 },
+                { q: "What is the noun form of the academic verb 'Contradict'?", options: ["Contradiction", "Contradictory", "Contradicting"], answer: 0 },
+                { q: "Choose the correct prepositional phrase: 'The results are ___ agreement with the initial hypothesis.'", options: ["in", "on", "at"], answer: 0 },
+                { q: "Complete the sentence: 'The scholar dedicated his life to research, ___ achieving international recognition.'", options: ["thereby", "therefore", "whereas"], answer: 0 },
+                { q: "Choose the correct collective noun verb agreement: 'The faculty ___ divided on the grading policy.'", options: ["were", "was", "is"], answer: 0 },
+                { q: "What does the prefix 'Counter-' mean in academic words like 'Counterargument'?", options: ["Against or opposite", "In favor of", "Similar to"], answer: 0 },
+                { q: "Choose the correct complex preposition: 'The seminar was successful, largely ___ the professor's efforts.'", options: ["due to", "owing", "because"], answer: 0 },
+                { q: "Complete the sentence: '___ any technical errors occur, the automated system will log them.'", options: ["Should", "Were", "Had"], answer: 0 },
+                { q: "Choose the correct academic linker: 'The data indicates a rise; ___, the secondary sample shows a decline.'", options: ["conversely", "consequently", "furthermore"], answer: 0 },
+                { q: "What is the plural form of the word 'Analysis'?", options: ["Analyses", "Analysises", "Analysis"], answer: 0 },
+                { q: "Choose the correct conditional inversion: '___ the committee known the facts, they would have acted differently.'", options: ["Had", "Were", "Should"], answer: 0 },
+                { q: "Complete the sentence: 'The presentation was praised for its analytical depth and structural ___.'", options: ["cohesion", "cohesive", "cohesively"], answer: 0 }
+            ],
+
+            "ENGLISH L4": [
+                { q: "Choose the correct inversion after a negative adverbial: 'Under no circumstances ___ the integrity of the data.'", options: ["should scholars compromise", "scholars should compromise", "should scholars compromising"], answer: 0 },
+                { q: "Complete the sentence with the correct past subjunctive: 'The dean spoke as though he ___ present during the original discussion.'", options: ["had been", "were", "would be"], answer: 0 },
+                { q: "What is the precise definition of the academic term 'Corroborate'?", options: ["To confirm or support with evidence", "To contradict an established theory", "To summarize a research paper"], answer: 0 },
+                { q: "Choose the correct passive causative structure: 'The researcher finally ___ his complex theorem published.'", options: ["had", "gotten", "made"], answer: 0 },
+                { q: "Complete the sentence with the correct negative participle clause: '___ the ancient language, the student sought assistance.'", options: ["Not having mastered", "Not mastering", "Having not mastered"], answer: 0 },
+                { q: "Choose the correct relative adverb structure: 'The epoch ___ these scientific principles emerged was vital.'", options: ["wherein", "whereby", "wherefore"], answer: 0 },
+                { q: "What is the correct plural form of the academic word 'Hypothesis'?", options: ["Hypotheses", "Hypothesises", "Hypothesia"], answer: 0 },
+                { q: "Choose the correct inverted conditional structure: '___ the primary evidence fail, the secondary data will be used.'", options: ["Should", "Were", "Had"], answer: 0 },
+                { q: "Complete the sentence: 'The linguistic evidence is compelling, ___ inconclusive when examined alone.'", options: ["if", "unless", "notwithstanding"], answer: 0 },
+                { q: "Choose the correct future perfect passive form: 'By the next decade, this grammatical system ___ entirely rewritten.'", options: ["will have been", "will be", "has been"], answer: 0 },
+                { q: "What is the meaning of the academic phrase 'Qualitative research'?", options: ["Research focusing on descriptive properties and meanings", "Research strictly counting numerical data", "Research based on personal imagination"], answer: 0 },
+                { q: "Choose the correct advanced concessive connector: 'The argument holds true, ___ certain minor discrepancies.'", options: ["notwithstanding", "whereas", "furthermore"], answer: 0 },
+                { q: "Complete the sentence: 'Hardly had the scientific paper been released ___ the debate intensified.'", options: ["when", "than", "then"], answer: 0 },
+                { q: "Choose the correct adjectival word form: 'The structural layout of the university library is highly ___.'", options: ["symmetrical", "symmetry", "symmetrically"], answer: 0 },
+                { q: "Complete the sentence: 'The scholar attained prominence ___ his pioneering work in geometric sciences.'", options: ["by virtue of", "in light with", "with reference for"], answer: 0 },
+                { q: "Choose the correct perfect passive gerund: 'The manuscript shows signs of ___ altered by later scribes.'", options: ["having been", "being", "have been"], answer: 0 },
+                { q: "What is the definition of the academic verb 'Delineate'?", options: ["To describe or portray something precisely", "To erase historical records", "To expand a small mistake"], answer: 0 },
+                { q: "Choose the correct use of the suffix '-intensive': 'What does a \"knowledge-intensive\" course mean?'", options: ["A course requiring a vast amount of knowledge", "A course without any knowledge", "A course that changes knowledge"], answer: 0 },
+                { q: "Complete the sentence: 'Scarcely had the council concluded the debate ___ the vote was cast.'", options: ["when", "than", "thereupon"], answer: 0 },
+                { q: "Choose the correct speculative modal structure: 'The original document ___ destroyed during the library fire.'", options: ["may well have been", "should have being", "ought to be"], answer: 0 },
+                { q: "What is the exact antonym of the academic word 'Ambiguous'?", options: ["Unequivocal", "Vague", "Doubtful"], answer: 0 },
+                { q: "Choose the correct cleft construction for emphasis: '___ his dedication that ensured the completion of the project.'", options: ["It was", "What was", "That was"], answer: 0 },
+                { q: "Complete the sentence: 'The rules are strictly applied to all faculty members, ___ of tenure.'", options: ["irrespective", "irrespectively", "irrespectivement"], answer: 0 },
+                { q: "Choose the correct advanced passive infinitive: 'The logical flaws in the premise are yet ___ by the team.'", options: ["to be identified", "identifying", "to identify"], answer: 0 },
+                { q: "What is the noun form of the academic verb 'Exemplify'?", options: ["Exemplification", "Exemplary", "Exemplified"], answer: 0 },
+                { q: "Choose the correct complex prepositional phrase: 'The study was conducted ___ the university guidelines.'", options: ["in compliance with", "in complying to", "with compliance on"], answer: 0 },
+                { q: "Complete the sentence: 'The theorem was validated, ___ silencing the critics.'", options: ["thereby", "whereas", "consequently"], answer: 0 },
+                { q: "Choose the correct collective noun agreement: 'The committee ___ unanimous in its decision yesterday.'", options: ["was", "were", "are"], answer: 0 },
+                { q: "What does the prefix 'Omni-' signify in words like 'Omnipresent'?", options: ["All or everywhere", "None or nowhere", "Partially or sometimes"], answer: 0 },
+                { q: "Choose the correct adverbial modifier: 'The secondary hypothesis is ___ dependent on the initial findings.'", options: ["inextricably", "inextricable", "inextricability"], answer: 0 },
+                { q: "Complete the sentence: '___ known about the historical event, scholars must rely on speculation.'", options: ["Little being", "Having little", "Little having"], answer: 0 },
+                { q: "Choose the correct academic linker: 'The first theory posits a linear progression; ___, the second suggests a cycle.'", options: ["by contrast", "accordingly", "subsequently"], answer: 0 },
+                { q: "What is the plural form of the word 'Stratum' in scientific contexts?", options: ["Strata", "Stratums", "Stratas"], answer: 0 },
+                { q: "Choose the correct conditional inversion for past regret: '___ the data been verified sooner, the mistake would have been avoided.'", options: ["Had", "Were", "Should"], answer: 0 },
+                { q: "Complete the sentence: 'The text is celebrated for its rhetorical elegance and thematic ___.'", options: ["coherence", "coherent", "coherently"], answer: 0 }
+            ],
+
+            "ENGLISH L5": [
+                { q: "Choose the correct inversion after a restrictive expression: 'Only after much deliberation ___ the scholar accept the premise.'", options: ["did", "the scholar did", "had"], answer: 0 },
+                { q: "Complete the sentence with the correct subjunctive passive: 'The board requested that the scientific data ___ immediately.'", options: ["be archived", "is archived", "was archived"], answer: 0 },
+                { q: "What is the precise academic meaning of the verb 'Obviate'?", options: ["To anticipate and prevent a difficulty", "To make something more complicated", "To repeat a statement multiple times"], answer: 0 },
+                { q: "Choose the correct advanced aspect structure: 'The theorem is believed ___ by several mathematicians prior to its official publication.'", options: ["to have been conceptualized", "to be conceptualized", "having been conceptualized"], answer: 0 },
+                { q: "Complete the sentence with the correct absolute clause: '___, the research team proceeded with the secondary phase.'", options: ["The primary experiments having concluded", "Having concluded the primary experiments", "Concluded the primary experiments"], answer: 0 },
+                { q: "Choose the correct relative structure: 'The methodology, ___ the entire thesis depends, has been verified.'", options: ["upon which", "whereby", "which on"], answer: 0 },
+                { q: "What is the correct plural form of the academic word 'Apparatus'?", options: ["Apparatuses", "Apparati", "Apparatus"], answer: 0 },
+                { q: "Choose the correct inverted conditional structure: '___ the manuscript prove authentic, it will change our historical timeline.'", options: ["Should", "Were", "Had"], answer: 0 },
+                { q: "Complete the sentence: 'The deduction is plausible, ___ speculative in its core assumptions.'", options: ["if", "lest", "unless"], answer: 0 },
+                { q: "Choose the correct passive form: 'The structural integrity of the monument is said ___ under severe conditions.'", options: ["to have been tested", "to be testing", "having tested"], answer: 0 },
+                { q: "What does the academic term 'Quantitative analysis' denote?", options: ["The numerical evaluation of measurable data", "The subjective description of quality", "The imaginative interpretation of texts"], answer: 0 },
+                { q: "Choose the correct concessive construction: '___ difficult the linguistic translation appeared, the scholar persisted.'", options: ["However", "Whatever", "Although"], answer: 0 },
+                { q: "Complete the sentence: 'No sooner had the scientific discovery been announced ___ it faced intense scrutiny.'", options: ["than", "when", "then"], answer: 0 },
+                { q: "Choose the correct morphological form: 'The arguments presented in the study were completely ___.'", options: ["unassailable", "assail", "assailability"], answer: 0 },
+                { q: "Complete the sentence: 'The researcher solved the equation ___ a newly developed algorithm.'", options: ["by means of", "in light with", "with regard for"], answer: 0 },
+                { q: "Choose the correct perfect passive participle: '___ by the peer-review committee, the article was sent to the press.'", options: ["Having been endorsed", "Endorsing", "Have been endorsed"], answer: 0 },
+                { q: "What is the definition of the academic verb 'Extrapolate'?", options: ["To infer unknown information from known trends", "To erase the entire dataset", "To focus solely on historical definitions"], answer: 0 },
+                { q: "Choose the correct usage of the suffix '-laden': 'What does a \"theory-laden\" observation mean?'", options: ["An observation heavily influenced by theoretical assumptions", "An observation completely free of theory", "An observation that refutes a theory"], answer: 0 },
+                { q: "Complete the sentence: 'On no account ___ the security protocols of the university network be bypassed.'", options: ["must", "should not", "ought"], answer: 0 },
+                { q: "Choose the correct speculative perfect modal: 'The scribe ___ omitted the line by pure accident during copying.'", options: ["might well have", "should have", "must to have"], answer: 0 },
+                { q: "What is the exact synonym of the academic word 'Imperative'?", options: ["Crucial", "Optional", "Irrelevant"], answer: 0 },
+                { q: "Choose the correct nominal relative clause: '___ the scientists discovered was an anomaly in the data.'", options: ["What", "That", "Which"], answer: 0 },
+                { q: "Complete the sentence: 'The scientific laws remain constant, ___ of the environmental variations.'", options: ["irrespective", "irrespectively", "irrespectivement"], answer: 0 },
+                { q: "Choose the correct gerundive phrase: 'The professor emphasized the necessity of ___ the sources.'", options: ["scrupulously verifying", "scrupulous verify", "scrupulously verification"], answer: 0 },
+                { q: "What is the noun form of the academic verb 'Synthesize'?", options: ["Synthesis", "Synthesizer", "Synthetic"], answer: 0 },
+                { q: "Choose the correct complex preposition: 'The document was written ___ the academic standards.'", options: ["in accordance with", "according to with", "in accord for"], answer: 0 },
+                { q: "Complete the sentence: 'The validity of the test was confirmed, ___ reinforcing the initial claim.'", options: ["thereby", "whereas", "consequently"], answer: 0 },
+                { q: "Choose the correct verb number agreement: 'The data ___ inconclusive despite our rigorous efforts.'", options: ["remain", "remains", "is remaining"], answer: 0 },
+                { q: "What does the prefix 'Pseudo-' signify in academic contexts?", options: ["False or spurious", "Genuine or authentic", "Ancient or old"], answer: 0 },
+                { q: "Choose the correct modifier: 'The two geometric theories are ___ linked to each other.'", options: ["inextricably", "inextricable", "inextricability"], answer: 0 },
+                { q: "Complete the sentence: '___ information about the manuscript is available, we cannot reach a verdict.'", options: ["Inasmuch as little", "Seeing that little", "Since little"], answer: 2 },
+                { q: "Choose the correct contrastive linker: 'The previous model assumed a static system; ___, the new model is dynamic.'", options: ["conversely", "accordingly", "subsequently"], answer: 0 },
+                { q: "What is the plural form of the word 'Criterion'?", options: ["Criteria", "Criterions", "Criterias"], answer: 0 },
+                { q: "Choose the correct past hypothetical inversion: '___ the scholar examined the margins, he would have found the notes.'", options: ["Had", "Were", "Should"], answer: 0 },
+                { q: "Complete the sentence: 'The research paper was highly commended for its conceptual ___.'", options: ["lucidity", "lucid", "lucidly"], answer: 0 }
+            ],
+
+            "IPG201": [
+                { q: "ما هو دور الكائنات وعناصر التحكم (Components) في بناء الواجهات الرسومية؟", options: ["عرض عناصر وتفاعل المستخدم بالفأرة أو لوحة المفاتيح", "تحويل الكود إلى لغة الآلة مباشرة", "إجراء العمليات الحسابية المعقدة في الخلفية"], answer: 0 },
+                { q: "في أي فضاء أسماء (Namespace) توجد عناصر التحكم والأسماء الخاصة بالواجهات الرسومية؟", options: ["System.IO", "System.Windows.Forms", "System.Collections"], answer: 1 },
+                { q: "ما هي خاصية النموذج (Form) التي تحدد الزر الذي يتم نقره تلقائياً عند الضغط على Enter؟", options: ["CANCEL BUTTON", "ACCEPT BUTTON", "START BUTTON"], answer: 1 },
+                { q: "يتلقى كل معالج حدث (Event Handler) وسيطين عند استدعائه، ما هما؟", options: ["sender و e", "x و y", "int و float"], answer: 0 },
+                { q: "ما هي الخاصية المنطقية التي تحدد ما إذا كان عنصر التحكم فعالاً أم يظهر بلون باهت؟", options: ["VISIBLE", "FOCUSED", "ENABLED"], answer: 2 },
+                { q: "ما هي الخاصية التي تربط عنصر ما بأحد جوانب الحاوية بحيث يتمدد على كامل الجانب؟", options: ["DOCK", "ANCHOR", "PADDING"], answer: 0 },
+                { q: "كيف يمكن تحويل صندوق النص (TextBox) إلى صندوق لإدخال كلمة السر؟", options: ["تغيير الخاصية MULTILINE", "إسناد محرف للخاصية PASSWORD CHAR", "تفعيل الخاصية READONLY"], answer: 1 },
+                { q: "ما هو الفرق الأساسي بين صندوق المجموعة (GroupBox) واللوحة (Panel)؟", options: ["اللوحة تعرض نصاً وصندوق المجموعة لا يعرض", "صندوق المجموعة يحوي شريط تمرير واللوحة لا تحوي", "صندوق المجموعة يعرض نصاً واللوحة تحوي أشرطة تمرير"], answer: 2 },
+                { q: "كم حالة اختيار تكون متوفرة لصندوق الاختيار (CheckBox) عند تفعيل الخاصية THREE STATE؟", options: ["حالتان فقط", "ثلاث حالات", "أربع حالات"], answer: 1 },
+                { q: "أي قيمة للخاصية SIZE MODE في PictureBox تقوم بتغيير قياس الصورة لتناسب المربع تماماً؟", options: ["STRETCH IMAGE", "CENTER IMAGE", "AUTOSIZE"], answer: 0 },
+                { q: "ما هي الخاصية في ToolTip التي تحدد الفترة التي يجب أن تستقر فيها الفأرة قبل ظهور التلميح؟", options: ["AUTO POP DELAY", "INITIAL DELAY", "RESHOW DELAY"], answer: 1 },
+                { q: "أي من الأحداث التالية ينتج عنه وسيط من النوع MOUSE EVENT ARGS؟", options: ["MOUSE ENTER", "MOUSE LEAVE", "MOUSE DOWN"], answer: 2 },
+                { q: "ما هو الحدث الافتراضي لعنصر التقويم الشهري MONTH CALENDER؟", options: ["DATE CHANGED", "VALUE CHANGED", "CLICK"], answer: 0 },
+                { q: "أي من قيم FORMAT الخاصة بـ DATE TIME PICKER تستخدم لعرض الوقت فقط؟", options: ["LONG", "SHORT", "TIME"], answer: 2 },
+                { q: "ماذا تعيد الخاصية SELECTED INDEX في عنصر LISTBOX في حال عدم تحديد أي بند؟", options: ["القيمة 0", "القيمة -1", "تعطي خطأ برمجياً"], answer: 1 },
+                { q: "ما هي القيم الممكنة الوحيدة للخاصية SELECTION MODE في عنصر CHECKED LIST BOX؟", options: ["ONE و NONE", "MULTISIMPLE", "MULTIEXTENDED"], answer: 0 },
+                { q: "أي نمط من DROP DOWN STYLE في ComboBox يجعل القائمة ظاهرة بشكل دائم والنص قابلاً للتعديل؟", options: ["DROP DOWN", "SIMPLE", "DROPDOWNLIST"], answer: 1 },
+                { q: "ماذا تدعى العقد التي تملك نفس العقدة الأب (parent node) في عنصر العرض الشجري TREE VIEW؟", options: ["root nodes", "child nodes", "sibling nodes"], answer: 2 },
+                { q: "أي مظهر للخاصية View في ListView يعرض أيقونات صغيرة مع معلومات إضافية في أعمدة أخرى؟", options: ["DETAILS", "LIST", "TILE"], answer: 0 },
+                { q: "ماذا يطلق على الواجهات التي تسمح للمستخدم بتحرير عدة مستندات في آن واحد وتملك نافذة أم ونوافذ أبناء؟", options: ["SDI", "MDI", "API"], answer: 1 },
+                { q: "أي من خصائص النافذة الأم (Parent) في MDI تعيد نوافذ الأبناء على شكل مصفوفة؟", options: ["ACTIVE MDI CHILD", "MDI CHILDREN", "IS MDI CONTAINER"], answer: 1 },
+                { q: "حتى نسمح بالوراثة المرئية (Visual Inheritance) لعناصر التحكم، يجب حزمها ضمن ماذا؟", options: ["ملف تنفيذي EXE", "مكتبة صفوف CLASS LIBRARY.DLL", "مخطط انسيابي Flowchart"], answer: 1 },
+                { q: "ما هي المكونات الأربعة التي تشكل توليفة الألوان القياسية في نظام دوت نت الرسومي؟", options: ["ألفا، أحمر، أخضر، أزرق (ARGB)", "أحمر، أصفر، أزرق، أبيض", "ألفا، أسود، رمادي، أزرق"], answer: 0 },
+                { q: "أي نوع من الفراشي (Brushes) يستخدم لملء المساحة بمزيج متدرج بين لونين؟", options: ["SolidBrush", "TextureBrush", "LinearGradientBrush"], answer: 2 },
+                { q: "في عبارات الاستعلام LINQ، ما هي العبارة التي يتم استخدامها لتحديد شرط تصفية وتضمين العناصر؟", options: ["SELECT", "WHERE", "ORDER BY"], answer: 1 },
+            ],
+            "IPG204": [
+                { q: "يعتمد نظام تشغيل أندرويد بشكل أساسي في بنيته على نواة نظام التشغيل:", options: ["Windows", "Linux", "macOS"], answer: 1 },
+                { q: "أي من المجلدات التالية داخل مشروع الأندرويد يُستخدم لحفظ الصور الخاصة بالتطبيق؟", options: ["res/layout", "res/menu", "res/drawable"], answer: 2 },
+                { q: "ما هو الحرف الأول الذي يجب أن يبدأ به دائماً اسم ملفات المصادر (Resources) في أندرويد؟", options: ["حرف كبير (UpperCase)", "حرف صغير (LowerCase)", "رقم دائماً"], answer: 1 },
+                { q: "ما هي الوحدة أو الكتل البرمجية الأساسية في أندرويد التي تمثل شاشة واحدة من واجهة المستخدم؟", options: ["النشاط (Activity)", "العرض (View)", "النسق (Layout)"], answer: 0 },
+                { q: "في أي مجلد تلقائي تُضاف أيقونات التطبيق عند إنشائها عبر القائمة 'new -> image asset'؟", options: ["drawable", "raw", "mipmap"], answer: 2 },
+                { q: "أي من الملفات التالية هو المسؤول عن ربط مكونات التطبيق معاً وتحديد الصلاحيات والكتل الرئيسية؟", options: ["strings.xml", "AndroidManifest.xml", "build.gradle"], answer: 1 },
+                { q: "لتضمين إجرائية حدث النقر لزر برمجياً عبر الـ XML، نستخدم الواصفة:", options: ["android:id", "android:clickable", "android:onClick"], answer: 2 },
+                { q: "ما هو الترويسة (Signature) الصحيحة لإجرائية حدث النقر المرتبطة بالزر؟", options: ["public void myClick(View v)", "public int myClick()", "private void myClick(Button b)"], answer: 0 },
+                { q: "بالاعتماد على كود LinearLayout التالي:\n`<LinearLayout android:orientation=\"vertical\">`\nكيف ستترتب العناصر داخل هذا النسق؟", options: ["بشكل أفقي متجاور", "بشكل طولي (عمودي) فوق بعضها", "بشكل شبكي مرن"], answer: 1 },
+                { q: "في نموذج الصندوق (Box Model)، ماذا تسمى المسافة الفاصلة بين محتوى العنصر وإطاره الداخلي؟", options: ["الخلفية (Background)", "الهامش (Margin)", "الحشوة (Padding)"], answer: 2 },
+                { q: "في قياس عناصر التحكم، ماذا تعني القيمة 'match_parent' لخاصية العرض؟", options: ["يكون العرض كافياً فقط لإظهار المحتوى الداخلي", "يكون العرض مساوياً لـ 100% من حجم الشاشة أو العنصر الأب", "يكون العرض ثابتاً بمقدار 64dp"], answer: 1 },
+                { q: "ما هو النسق (Layout) الذي يُستخدم كحاوية لوضع عنصر وحيد يأخذ كامل حجم النشاط ويشيع استخدامه مع الكتل (Fragments)؟", options: ["FrameLayout", "RelativeLayout", "GridLayout"], answer: 0 },
+                { q: "ما هي أول إجرائية (Event) يتم استدعاؤها في دورة حياة النشاط لتجهيز الكائنات والمصادر الساكنة؟", options: ["onStart", "onResume", "onCreate"], answer: 2 },
+                { q: "عندما يصبح النشاط محجوباً جزئياً بواسطة نافذة أخرى، فإنه ينتقل فوراً إلى حالة:", options: ["التوقف المؤقت (Paused)", "التحميل (Starting)", "الإيقاف الكامل (Stopped)"], answer: 0 },
+                { q: "أي من الإجرائيات التالية تعد الأنسب لتحرير موارد النظام التي تستهلك حياة البطارية وإيقاف الـ Animations؟", options: ["onPause", "onRestart", "onDestroy"], answer: 0 },
+                { q: "لتفادي تدمير النشاط وضياع حالته عند تغيير اتجاه الجهاز (الطولي/العرضي)، نضيف الخاصية التالية للمانيفست:", options: ["android:theme", "android:configChanges=\"orientation|screenSize\"", "android:allowBackup"], answer: 1 },
+                { q: "ما هو الخرج الناتج عن تشغيل السطر البرمجي التالي؟\n`Toast.makeText(this, String.valueOf(100), Toast.LENGTH_LONG).show();`", options: ["رسالة منبثقة تعرض النص '100'", "رسالة خطأ فادح في التحويل", "قيمة فارغة Null"], answer: 0 },
+                { q: "للوصول إلى عنصر واجهة فريد برمجياً داخل كود الجافا عبر معرفه الـ ID، نستخدم التعليمة:", options: ["getPreferences()", "findViewById()", "setContentView()"], answer: 1 },
+                { q: "في السطر البرمجي التالي:\n`builder.setCancelable(true);`\nما هو الصف الأصلي للكائن builder؟", options: ["Toast", "AlertDialog.Builder", "Cursor"], answer: 1 },
+                { q: "أي من الطرائق التالية تُستخدم لحفظ وتخزين البيانات كأزواج (Key/Value) عند نقلها عبر الجسر Intent؟", options: ["putExtra()", "getIntent()", "setResult()"], answer: 0 },
+                { q: "في كود استرجاع البيانات التالي:\n`String data = intent.getStringExtra(\"user\");`\nماذا يحدث إذا لم يتم العثور على المفتاح \"user\"؟", options: ["يتوقف التطبيق فوراً", "تعيد التعليمة قيمة فارغة (Null)", "تعيد التعليمة قيمة افتراضية صفرية"], answer: 1 },
+                { q: "للمحافظة على حالة التطبيق غير الدائمة (Non-persistent) عند إيقاف النشاط مؤقتاً، نمرر البيانات عبر كائن من نمط:", options: ["Bundle", "Intent", "SharedPreferences"], answer: 0 },
+                { q: "بالنظر للتعليمة التالية لحفظ البيانات الدائمة:\n`SharedPreferences prefs = getPreferences(MODE_PRIVATE);`\nعلى أي مستوى يتم حفظ هذه القيم؟", options: ["على مستوى التطبيق بالكامل (app-per)", "على مستوى الملف الخارجي العام", "على مستوى النشاط الحالي فقط (activity-per)"], answer: 2 },
+                { q: "أي من الخصائص التالية تميز التخزين الداخلي (Internal Storage) عن التخزين الخارجي في أندرويد؟", options: ["يكون متاحاً لجميع التطبيقات الأخرى للقراءة", "يتم مسح ملفاته تلقائياً عند إلغاء تنصيب التطبيق", "يتطلب دائماً تحديد سماحية WRITE_EXTERNAL_STORAGE"], answer: 1 },
+                { q: "لقراءة ملف نصي موجود داخل المجلد المخصص res/raw خطوة بخطوة، نستخدم الدالة المساعدة:", options: ["Scanner scan = new Scanner(getResources().openRawResource(R.raw.id));", "PrintStream output = new PrintStream(openFileOutput());", "URL url = new URL();"], answer: 0 },
+                { q: "للسماح للتطبيق باستخدام الكاميرا والتحقق من وجود العتاد الصب في جهاز المستخدم، نكتب في المانيفست:", options: ["<uses-permission android:name=\"android.permission.INTERNET\" />", "<uses-feature android:name=\"android.hardware.camera\" android:required=\"true\" />", "android:configChanges=\"orientation\""], answer: 1 },
+                { q: "ما هو الكائن البرمجي (الموائم) الذي يساعد في تحويل عناصر مصفوفة ArrayList إلى عناصر قابلة للعرض داخل ListView؟", options: ["Cursor", "ArrayAdapter", "StringBuffer"], answer: 1 },
+                { q: "ما هو الأسلوب البرمجي المتبع للربط مع حدث النقر لعنصر القائمة ListView نظراً لعدم توفر خاصيةonClick مباشرة؟", options: ["واجهة المانيفست الثابتة", "الربط التلقائي عبر ملف الـ XML", "أسلوب الصف الداخلي المجهول (Anonymous inner class)"], answer: 2 },
+                { q: "ما هو تأثير النمط البرمجي QUEUE_FLUSH عند استخدام دالة التحدث speak في محرك TextToSpeech؟", options: ["إيقاف أي نص آخر قيد التحدث والتكلم بالكلمة الجديدة مباشرة", "وضع النص الجديد في رتل الانتظار بعد انتهاء النصوص السابقة", "تصدير الصوت البرمجي مباشرة إلى ملف خارجي دون التحدث"], answer: 0 },
+                { q: "بعد انتهاء نشاط تحويل الكالم لنص (Speech-to-Text)، أين يتم تخزين النص الذي نطقه المستخدم عادةً؟", options: ["في العنصر ذو الفهرس صفر [0] ضمن مصفوفة ArrayList المعادة", "داخل ملف المانيفست تلقائياً", "في متغير من النمط البولياني boolean"], answer: 0 },
+                { q: "أي مما يلي يُعد صحيحاً حول الاختلاف بين الكتل (Fragments) والأنشطة (Activities)؟", options: ["الكتلة تملك عدد مراحل دورة حياة أقل من النشاط", "الكتل لا تملك نشاط عمل مستقل بل النشاط الأب هو من يملكها", "يمكن ربط أحداث العناصر مباشرة في ملف الـ XML الخاص بالكتلة"], answer: 1 },
+                { q: "للوصول إلى طرق المجلد والنشاط الأب المحيط بالكتلة (Fragment) برمجياً، نستخدم التعليمة المساعدة:", options: ["getActivity()", "getFilesDir()", "getFragmentManager()"], answer: 0 },
+                { q: "لماذا يُنصح برمجياً بإسناد المهام الطويلة والخلفية إلى خيط (Thread) منفصل وخاص بها؟", options: ["لأن الخيوط المنفصلة تمنع تجمد واجهة التطبيق الرئيسية", "لأنها تحذف التطبيق تلقائياً من الذاكرة العشوائية RAM", "لأن نظام أندرويد لا يقبل تشغيل الجافا إلا عبر الخيوط"], answer: 0 },
+                { q: "لتنفيذ أمر إنشاء جدول أو إدخال بيانات (أوامر لا تعيد أسطر معطيات) في قاعدة بيانات SQLite، نستخدم الدالة:", options: ["rawQuery()", "execSQL()", "openOrCreateDatabase()"], answer: 1 },
+                { q: "عند استخدام الدالة `rawQuery()` لإجراء استعالم SELECT، ما هو نمط الكائن المعاد الذي يمثل مؤشراً على التسجيالت؟", options: ["Cursor", "StringBuffer", "Bundle"], answer: 0 },
+                { q: "أي من دوال الكائن Cursor تُستخدم لنقل المؤشر إلى أول تسجيل مع تزويدنا بقيمة منطقية (true/false) تؤكد وجود سجلات؟", options: ["moveToNext()", "getCount()", "moveToFirst()"], answer: 2 }
+            ],
+
+            "IPG101": [
+                { q: "ماذا يطلق برمجياً على الحقائق التي لا معنى لها بذاتها، ولكنها تصبح ذات معنى بعد إدخالها ومعالجتها؟", options: ["المعلومات (Information)", "البرامج (Programs)", "البيانات (Data)"], answer: 2 },
+                { q: "أي من أشكال البيانات التالية يُعد الأطول ويتألف من رموز قياسية رقمية وأبجدية؟", options: ["البيانات النصية (Text data)", "البيانات الرسومية (Graphics Data)", "بيانات الفيديو (Video Data)"], answer: 0 },
+                { q: "تشير العبارة 'بيانات تمت معالجتها لشكل له معنى واضح للمستخدم' إلى مفهوم:", options: ["البرامج", "المعلومات (Information)", "النبضات الإلكترونية"], answer: 1 },
+                { q: "ما هي اللغة الوحيدة التي يفهمها الحاسوب مباشرة وتتمثل بالإشارات الكهربائية والنبضات (0 , 1)؟", options: ["اللغة الإنكليزية العادية", "لغة الآلة (Machine Language)", "لغة المجمع (Assembler)"], answer: 1 },
+                { q: "كم عدد التعليمات البرمجية التي يستطيع الحاسوب تنفيذها في اللحظة ذاتها؟", options: ["تعليمة واحدة فقط في اللحظة ذاتها", "خمس تعليمات بالتوازي", "عدد غير محدود من التعليمات"], answer: 0 },
+                { q: "ما هي الوحدة المسؤولة عن معالجة البيانات داخل الحاسوب عند تنفيذ أي مهمة برمجية؟", options: ["أجهزة الإخراج (Output Devices)", "وحدة التحكم (Control Unit)", "وحدة الحساب والمنطق (Arithmetic Logic Unit)"], answer: 2 },
+                { q: "أي مما يلي لا يُعد من المكونات الأربعة الأساسية لأي برنامج برمي؟", options: ["الدخل والخرج", "المعالجة والتخزين", "المحاكمة العقلية المستقلة"], answer: 2 },
+                { q: "إلى أي مرحلة من مراحل تطور لغات البرمجة تنتمي لغة السي شارب (#C)؟", options: ["مرحلة البرمجة التسلسلية الأولى", "مرحلة البرمجة الإجرائية الثانية", "مرحلة البرمجة غرضية التوجه الثالثة"], answer: 2 },
+                { q: "ما هو الأداة البرمجية التي تقوم باختبار كامل البرنامج والتأكد من صحته وترجمته لمرة واحدة للغة الآلة؟", options: ["المترجم (Compiler)", "المفسر (Interpreter)", "المحرر (Edit)"], answer: 0 },
+                { q: "من مساوئ المفسر (Interpreter) مقارنة بالمترجم أنه:", options: ["بطيء جداً في بدء تنفيذ البرامج الضخمة", "يحتاج لتنفيذ وتكرار عملية الترجمة والاختبار في كل مرة يُشغل فيها البرنامج", "يكتشف الأخطاء المنطقية أوتوماتيكياً"], answer: 1 },
+                { q: "أي من الأخطاء التالية تسبب في إحباط البرنامج وإيقاف تنفيذه فوراً أثناء العمل؟", options: ["أخطاء الصيغة (Syntax Errors)", "أخطاء وقت التنفيذ (Runtime Errors)", "الأخطاء المنطقية (Logic Errors)"], answer: 1 },
+                { q: "إذا قام برنامج بحساب مجموع عددين وكانت النتيجة تظهر بشكل خاطئ دون توقف البرنامج، فما نوع هذا الخطأ؟", options: ["Runtime Error", "Syntax Error", "Logic Error (خطأ منطقي)"], answer: 2 },
+                { q: "في أي مرحلة من مراحل عملية بناء البرمجيات يتم تحليل المسألة وتصميم الحل رياضياً ومنطقياً؟", options: ["مرحلة التصميم", "مرحلة كتابة الشيفرة", "مرحلة الصيانة"], answer: 0 },
+                { q: "ما هو المفهوم البرمجي الذي يُعرف بأنه 'مجموعة متتالية ومنتهية من الخطوات التي تعبر عن حل مسألة ما'؟", options: ["البرنامج المفسر", "الخوارزمية (Algorithm)", "المخطط التدفقي"], answer: 1 },
+                { q: "أي مما يلي يُعد من الخوارزميات غير الحسابية (وهي الأكثر استخداماً في البرمجة)؟", options: ["خوارزمية حساب المتوسط الحسابي للأعداد", "خوارزمية معالج النصوص وإدارة قواعد البيانات", "خوارزمية إيجاد مجموع عددين"], answer: 1 },
+                { q: "ما هي طريقة التعبير عن الخوارزميات التي تستخدم عبارات خاصة قريبة من لغات البرمجة لكنها مستقلة عنها؟", options: ["اللغات الطبيعية", "شبه الشيفرة (Pseudo-code)", "المخططات التدفقية"], answer: 1 },
+                { q: "في المخططات التدفقية (Flowcharts)، ما هو الشكل الهندسي الرسومي المخصص لعمليات الإدخال والإخراج؟", options: ["الشكل البيضوي", "متوازي الأضلاع", "المستطيل"], answer: 1 },
+                { q: "في المخططات التدفقية، يُستخدم شكل المعين الرسومي للتعبير عن إجرائية:", options: ["البداية والنهاية", "العملية الحسابية والإسناد", "الاختبار أو القرار الشرطي"], answer: 2 },
+                { q: "ما هي أوامر شبه الشيفرة القياسية المستخدمة للتعبير عن عمليات (القرار أو الشرط)؟", options: ["START, BEGIN", "SET, INIT", "TEST, IF/ELSE"], answer: 2 },
+                { q: "بماذا تُعرف الكلمات المحجوزة في لغة #C والتي تملك معنى خاص للمترجم ولا يمكن للمبرمج استخدامها كأسم للمتحول؟", options: ["الرموز القياسية", "الكلمات المفتاحية (Keywords)", "المخططات التدفقية"], answer: 1 },
+                { q: "أي من الكلمات التالية لا تُعد كلمة مفتاحية محجوزة (Keyword) في لغة #C؟", options: ["abstract", "Value1", "private"], answer: 1 },
+                { q: "تعتمد لغة #C في تأطير برمجتها أساساً على مفهوم الصف، مما يجعلها تصنف كلغة:", options: ["تسلسلية تتابعية", "إجرائية تقليدية", "غرضية التوجه (OOP)"], answer: 2 },
+                { q: "سؤال حسابي: كم تبلغ مساحة الذاكرة الإجمالية بالـ Byte المحجوزة عند تعريف ثلاثة متحولات من النمط int؟", options: ["6 Bytes", "12 Bytes", "24 Bytes"], answer: 1 },
+                { q: "سؤال حسابي: إذا قمنا بحجز خلية ذاكرية من النمط short وأخرى من النمط float، فكم مجموع الحجم المحجوز؟", options: ["6 Bytes", "8 Bytes", "10 Bytes"], answer: 0 },
+                { q: "سؤال حسابي: كم عدد البتات (Bits) الإجمالية التي يشغلها متحول واحد فقط من النمط المنطقي bool في الذاكرة؟", options: ["1 Bit", "8 Bits (لأن حجمه 1 Byte)", "16 Bits"], answer: 1 },
+                { q: "سؤال حسابي: ما هو مجموع حجم الذاكرة المستهلك عند تعريف مصفوفة تحتوي على متحولين long ومتحول واحد double؟", options: ["24 Bytes", "16 Bytes", "32 Bytes"], answer: 0 },
+                { q: "سؤال حسابي: ما هي المساحة المحجوزة بالـ Byte للمتحول char الذي يتبع الترميز العالمي الموحد Unicode؟", options: ["1 Byte", "2 Bytes", "4 Bytes"], answer: 1 },
+                { q: "أي من أنواع البيانات العشرية التالية يمتاز بأعلى دقة حسابية تصل إلى 28 رقم عشري ويحجز 16 Byte؟", options: ["float", "double", "decimal"], answer: 2 },
+                { q: "ما هو مدى القيم الصحيحة التي يستطيع النمط الرقمي البسيط byte استيعابها وتخزينها في الذاكرة؟", options: ["من 0 إلى 255", "من 128- إلى 127+", "من 0 إلى 65536"], answer: 0 }
+            ],
+
+
+
+            "GBS103": [
+                { q: "أي مما يلي يعد من حدود وعوائق التعليم التقليدي التي يتجاوزها التعليم الإلكتروني؟", options: ["المكان والزمان", "استخدام الوسائط", "التغذية الراجعة"], answer: 0 },
+                { q: "ما هي الميزة الصحيحة للتعلم الإلكتروني المتزامن؟", options: ["ال يلتقي المدرس والطالب في نفس الزمن", "يلتقي المدرس والطالب عبر الإنترنت وفي نفس الزمن", "ال يعتمد على وجود شبكة إنترنت"], answer: 1 },
+                { q: "أي من أنواع التعلم يركز على تصميم أنشطة تعلم مؤلفة من خطوات بسيطة باستخدام الهاتف المحمول؟", options: ["التعلم المكروي", "التعلم باستخدام اللعب", "التعلم الموجه للفرد"], answer: 0 },
+                { q: "ما هو المفهوم الذي يعبر عن عملية استيعاب المعلومات من أجل زيادة المهارات والقدرات والاستفادة منها؟", options: ["التدريب", "التعليم التقليدي", "التعلم"], answer: 2 },
+                { q: "أي من توجهات التعلم الإلكتروني يعتمد على مزيج من التعليم التقليدي والتعليم الإلكتروني؟", options: ["التعلم المستمر", "التعلم المتمازج أو الهجين", "التعلم الاجتماعي"], answer: 1 },
+                { q: "ما هو النظام العالمي المخصص لإدارة المحتوى العلمي وتوزيع المواد والتعاون بين المعلم والمتعلم؟", options: ["LMS", "SCORM", "XML"], answer: 0 },
+                { q: "ما هي الميزة التي تساعد في جدولة الجلسات وإرسال رسائل تذكيرية والتكامل مع التقويمات في نظام LMS؟", options: ["التقارير", "الصف الافتراضي", "المسارات الدراسية"], answer: 1 },
+                { q: "في أي عام تم إطلاق أول نسخة من منصة التعلم مفتوحة المصدر مودل (Moodle)؟", options: ["2000", "2005", "2002"], answer: 2 },
+                { q: "ما هو وجه التركيز الأساسي لنظم إدارة المحتوى التعليمي LCMS مقارنة بنظم LMS؟", options: ["إدارة المستخدمين فقط", "التطوير البرمجي ونشر المحتوى التعليمي وتعديل المقرر", "إدارة عمليات الدفع عن بعد"], answer: 1 },
+                { q: "أي إصدار من إصدارات معيار SCORM يعتبر الإصدار الحالي الذي تم فيه تطوير معايير واجهة البرمجة؟", options: ["SCORM 1.2", "SCORM 2004", "SCORM 1.1"], answer: 1 },
+                { q: "أي من التقارير الإحصائية التالية يُشتق مباشرة من سير العملية التدريسية في نظام إدارة التعلم؟", options: ["تقارير مستوى حضور الجلسات", "تقارير المحاسبة", "المتوسط الحسابي لنتائج المتعلمين"], answer: 0 },
+                { q: "ما الذي يجب أن يحصل عليه المستخدم كشكل لنتائج البحث عند استخدام أدوات البحث الخاصة بنظام إدارة التعلم؟", options: ["ملفات نصية فقط", "روابط تشعبية", "جداول بيانية منفصلة"], answer: 1 },
+                { q: "كم يتراوح عدد أغراض المعلومات الجزئية القابلة للاستخدام (RIO) داخل المادة التعليمية الواحدة؟", options: ["من 1 إلى 4", "من 5 إلى 9", "من 10 إلى 15"], answer: 1 },
+                { q: "ما هو نمط أغراض المعلومات الذي يُستخدم عندما يتكون الموضوع من تعاريف أساسية ونصوص وبراهين رياضية؟", options: ["الحقيقة", "الإجراء", "المفهوم"], answer: 2 },
+                { q: "أي من الصلاحيات التالية تقع ضمن الوظائف المتاحة للمعلمين فقط في نظام LCMS؟", options: ["بناء وحذف وتعديل الدروس", "تعديل كلمة السر لجميع المستخدمين", "إضافة وحذف مستخدم جديد"], answer: 0 },
+                { q: "ماذا يطلق على أنظمة الامتحانات عندما تتطور لتصبح معتمدة بالكامل على الحاسوب؟", options: ["CAA", "CBA", "LMS"], answer: 1 },
+                { q: "ما هو نمط اختيار الأسئلة الذي يقوم فيه النظام بتحديد الأسئلة تلقائياً بناءً على قيود الصعوبة والزمن؟", options: ["نمط الاختيار اليدوي", "نمط الاختيار العشوائي", "نمط الاختيار التجميعي"], answer: 1 },
+                { q: "ما هو نوع الامتحانات الرسمية التي تهدف إلى تقييم أداء المتعلم في نهاية المنهاج بشكل كامل؟", options: ["الامتحانات التجميعية", "الامتحانات التشخيصية", "الامتحانات التقويمية"], answer: 0 },
+                { q: "ماذا يسمى التطبيق الذي يسقط طبقة من المعلومات الرقمية على أشياء من العالم الفيزيائي الحقيقي في الزمن الحقيقي؟", options: ["الحقيقة الافتراضية", "الحقيقة المدمجة", "الويب غير المرئي"], answer: 1 },
+                { q: "في إدارة المشاريع، ماذا يطلق على مجموعة الأنشطة أو المهام التي صممت لتنفذ بالتوازي دون الاعتماد على بعضها؟", options: ["الأنشطة المتسلسلة", "البرنامج", "الأنشطة المتزامنة"], answer: 2 }
+            ],
+
+            "IOS101": [
+                { q: "أي من نظم التشغيل التالية يُصمم للوصول إلى الحد الأعظمي من الاستفادة من عتاديات الحاسوب؟", options: ["نظام الحواسيب المحمولة (hand held)", "نظام الماصب (main frame)", "نظام محطات العمل (work station)"], answer: 1 },
+                { q: "يُصمم نظام تشغيل الحواسيب المضمنة (embedded computers) للعمل بصفة أساسية:", options: ["بدون أي تدخل من المستخدم", "لدعم أداء الجهاز بالنسبة لعمر البطارية", "للموازنة بين الاستخدام الشخصي والموارد"], answer: 0 },
+                { q: "ما هو المكون الذي يقوم بالحكم والتنسيق بين العتاديات وبرامج التطبيقات المختلفة لحساب المستخدمين؟", options: ["برامج النظام والتطبيقات", "عتاديات الحاسوب", "نظام التشغيل"], answer: 2 },
+                { q: "حسب المبادئ الرئيسية، لا يمكن أن يبدأ تنفيذ أي برنامج ما لم يقم نظام التشغيل بـ:", options: ["تحميله في الذاكرة حتى ينتهي تنفيذه تماماً", "تخصيصه ديناميكياً داخل المراكم (heap)", "جدولة وحدات المعالجة المركزية تفرعياً"], answer: 0 },
+                { q: "ماذا يُقصد بمفهوم المردود أو التدفق (Throughput) في نظم التشغيل؟", options: ["النسبة المئوية للزمن الذي تكون فيه وحدة المعالجة مشغولة", "الزمن الفاصل بين لحظة إعطاء الأمر وأول استجابة له", "عدد البرامج التي أنهت تنفيذها خلال واحدة الزمن"], answer: 2 },
+                { q: "ما هو المفهوم الذي يعبر عن 'الزمن الفاصل بين لحظة إعطاء الأمر ولحظة إعطاء أول استجابة له'؟", options: ["معدل الاستفادة", "المردود الموزع", "زمن الاستجابة"], answer: 2 },
+                { q: "تُصنف متحكمات القرص ولوحة المفاتيح والشاشة ضمن بيئة المعالجات بأنها:", options: ["معالجات أغراض عامة (cpu)", "معالجات خاصة بالتجهيزات", "معالجات دخل وخرج عامة"], answer: 1 },
+                { q: "تتميز النظم متعددة المعالجات المتفرعة (التفرعية) بأن المعالجات ترتبط برابط وثيق وتتشارك في:", options: ["نظام التشغيل الموزع حكماً", "الذاكرة والطرفيات والمسرى والسرعة أحياناً", "عمر البطارية والمقاطعات البرمجية فقط"], answer: 1 },
+                { q: "يُعد نظام التشغيل sun os ver5 مثالاً شهيراً على بيئة:", options: ["المعالجة غير المتناظرة", "المعالجة المتناظرة", "النظم الموزعة المنفصلة"], answer: 1 },
+                { q: "ما هو نظام التشغيل الذي يُستخدم عندما تفرض قيود زمنية صارمة ومحدودة جداً على عمل المعالج وتدفق المعطيات؟", options: ["نظام الزمن الحقيقي", "النظام الموزع", "نظام المشاركة بزمن المعالج"], answer: 0 },
+                { q: "عند حدوث مقاطعة عتادية أو برمجية، ما هو الإجراء البرمجي التابع لنظام التشغيل الذي يتم استدعاؤه فوراً؟", options: ["برنامج الإقلاع (boot strap)", "برنامج خدمة المقاطعة ISR", "سجل القاعدة والحد"], answer: 1 },
+                { q: "ما هو المكون البرمي في نظام التشغيل المسؤول عن استيعاب كل ما يتعلق بالمتحكم وتقديم واجهة تخاطب موحدة؟", options: ["سواقة التجهيزة (device driver)", "سجل الحد (limit register)", "كتلة التحكم بالمهمة"], answer: 0 },
+                { q: "في آلية التخبئة، عند تعديل قيمة صحيح A في سجل CPU، يجب إعادة نسخ القيمة إلى القرص لضمان:", options: ["تحصيص الموارد عادلاً", "المحافظة على تجانُس قيمة A بين مستويات هرمية التخزين", "تغيير موقع الملف ليشير إلى seek"], answer: 1 },
+                { q: "ما هو السجل الذي يحمل بعنوان أول موقع تحتله المهمة البرمجية في الذاكرة؟", options: ["سجل الحد", "سجل التخبئة", "سجل القاعدة"], answer: 2 },
+                { q: "في بنية المهمة (Process)، ماذا يحتوي مقطع المكدس (stack) بصفة أساسية؟", options: ["نص البرنامج كاملاً", "المعطيات المؤقتة", "المتغيرات العامة"], answer: 1 },
+                { q: "ما هو المقطع من الذاكرة المرتبط بالمهمة والذي يتم تخصيصه ديناميكياً خلال فترة تنفيذ البرنامج؟", options: ["المراكم (heap)", "مقطع المعطيات (section data)", "المقطع النصي (Section Text)"], answer: 0 },
+                { q: "في أي لحظة زمنية، كم عدد المهام التي يمكن أن تكون حالتها ناشطة (running) على معالج واحد؟", options: ["مهمة واحدة فقط", "عدة مهام بالتناوب المشترك", "لا يوجد حد معين"], answer: 0 },
+                { q: "ما هي بنية معطيات نظام التشغيل التي تُستخدم لتمثيل المهمة وتخزين معلوماتها الإحصائية والجدولة؟", options: ["دليل الملفات الرئيسي MFD", "كتلة التحكم بالمهمة (pcb)", "سجل القاعدة والحد"], answer: 1 },
+                { q: "ماذا يسمى رتل الجدولة المكون من قائمة المهام المستقرة في الذاكرة الرئيسية والمنتظرة لتنفيذها على المعالج؟", options: ["رتل الأعمال (Job queue)", "رتل الجهوزية (ready queue)", "رتل التجهيزة (device queue)"], answer: 1 },
+                { q: "ما هو مكون نظام التشغيل المسؤول عن اختيار المهمة من بين المهام المنتظرة في القرص الصلب ليحملها في الذاكرة؟", options: ["المجدول طويل الأمد", "المجدول قصير الأمد", "المجدول متوسط الأمد"], answer: 0 },
+                { q: "إذا كانت المهمة تقضي معظم زمن تنفيذها في عمليات الإدخال والإخراج، فإنها تُصنف بأنها:", options: ["مهمة مقيدة بالمعالج", "مهمة مقيدة بالدخل والخرج", "مهمة حرة الصيغة"], answer: 1 },
+                { q: "عندما تقوم مهمة بطلب خدمة معينة صريحة من نظام التشغيل، فإنها تستخدم أدوات اتصال تدعى:", options: ["برامج النظام", "استدعاءات النظام (System Calls)", "المجدولات قصيرة الأمد"], answer: 1 },
+                { q: "تنتمي الاستدعاءات (creat file, open, close, read) إلى عائلة استدعاءات:", options: ["التحكم بالمهمة", "إدارة الملفات", "صيانة المعلومات"], answer: 1 },
+                { q: "ما هي الفترة الزمنية التي تقضيها المهمة وهي تنفذ بشكل متناوب ومباشر على المعالج؟", options: ["رشقة الدخل والخرج", "رشقة المعالج (CPU Burst)", "زمن الاستجابة التفاعلي"], answer: 1 },
+                { q: "ما هي الخاصية المميزة والوحيدة المقروءة للإنسان من بين صفات الملف الموردة؟", options: ["محدد الملف (ID)", "موقع الملف عشوائياً", "اسم الملف"], answer: 2 },
+                { q: "عند إزالة ملف نهائياً، يقوم نظام التشغيل ببحث الدليل لتحديد موقعه ثم يمسح مدخله و:", options: ["يعيد تعيين الطول = 0 مع الاحتفاظ بالبيانات", "يمرر المساحة التي يحتاجها الملف على القرص ليعاد استخدامها", "ينسخ مدخل الملف إلى جدول الملفات المفتوحة"], answer: 1 },
+                { q: "ما هي طريقة الوصول للملفات التي تُعالج فيها المعلومات بالترتيب بدءاً من البداية وتُستخدم مع الأشرطة المغناطيسية؟", options: ["الوصول التسلسلي", "الوصول المباشر العشوائي", "الوصول المفهرس الشجري"], answer: 0 }
+            ],
+
+            "IIS303": [
+                { q: "ما هو المصطلح العلمي الذي يطلق على الحقائق والأرقام الخام غير المعالجة والتي لا تحمل معنى بذاتها؟", options: ["المعلومات (Information)", "البيانات (Data)", "المعرفة (Knowledge)"], answer: 1 },
+                { q: "أي من أنظمة إدارة قواعد البيانات التالية يجمع بين ميزات النظام العلاقية (الجداول ولغة SQL) ومفاهيم النظام الغرضي كالتوريث؟", options: ["RDBMS", "OODBMS", "ORDBMS"], answer: 2 },
+                { q: "إلى أي لغة فرعية من لغات SQL ينتمي الأمر القياسي SELECT المسؤول عن استرجاع البيانات؟", options: ["لغة تعريف البيانات (DDL)", "لغة معالجة البيانات (DML)", "لغة استعلام البيانات (DQL)"], answer: 2 },
+                { q: "أي من الأوامر التالية يعتبر أمراً تتبع لغة DDL ويقوم بحذف كائن من قاعدة البيانات (مثل جدول) نهائياً وبشكل دائم؟", options: ["DELETE", "DROP", "REVOKE"], answer: 1 },
+                { q: "أي من الأوامر التالية يعتبر أمراً تتبع لغة DDL ويقوم بحذف كائن من قاعدة البيانات (مثل جدول) نهائياً وبشكل دائم؟", options: ["DELETE", "DROP", "REVOKE"], answer: 1 },
+                { q: "ما هو أمر DDL الذي يستخدم لإزالة جميع الصفوف من الجدول بسرعة فائقة وإعادة ضبطه، ولا يمكن التراجع عنه بأمر ROLLBACK؟", options: ["TRUNCATE", "DELETE", "ALTER"], answer: 0 },
+                { q: "في أوامر التحكم بالمعاملات (TCL)، ما هو الأمر المسؤول عن تراجع البرنامج عن كل التغييرات التي تمت خلال المعاملة الحالية؟", options: ["COMMIT", "SAVEPOINT", "ROLLBACK"], answer: 2 },
+                { q: "ما هي التقنية التي تشفر كامل ملفات قاعدة البيانات عند مستوى تخزين الملفات (القرص) وتكون تماماً 'شفافة' للتطبيق؟", options: ["Application-Level Encryption", "Column-Level Encryption", "Transparent Data Encryption (TDE)"], answer: 2 },
+                { q: "ماذا يسمى المفهوم الأمن الرسومي في نموذج (CIA) الذي يتأكد من دقة واتساق المعلومات وعدم تعديلها بغير تصريح؟", options: ["السرية (Confidentiality)", "السالمة (Integrity)", "التوفر (Availability)"], answer: 1 },
+                { q: "أي من نماذج التحكم بالوصول التالية يمنح الصلاحيات بناءً على سمات متعددة للمستخدم، الكائن، الإجراء، والبيئة المحيطة؟", options: ["MAC", "RBAC", "ABAC"], answer: 2 },
+                { q: "ما هو الفرق الرئيسي والعملي في قواعد البيانات بين استخدام الأمر REVOKE والأمر DENY؟", options: ["REVOKE يحذف الصالحية الممنوحة سابقاً، بينما DENY يمنع الصالحية صراحة حتى لو منحت عبر دور آخر", "DENY يمنح صالحية مؤقتة، بينما REVOKE يسحبها نهائياً وبشكل دائم", "REVOKE يطبق على الجداول فقط، بينما DENY يطبق على كامل قاعدة البيانات"], answer: 0 },
+                { q: "عند الرغبة في إنشاء مفتاح رئيسي (PRIMARY KEY) لجدول ما، ما هي الشروط التي يجب أن تتوفر في هذا العمود تلقائياً؟", options: ["أن يكون فريداً فقط (UNIQUE)", "أن يقبل قيم فارغة (NULL) + فريد", "أن يكون فريداً ولا يقبل قيم فارغة (UNIQUE + NOT NULL)"], answer: 2 },
+                { q: "في لغة SQL، ماذا يسمى البرنامج المخزن الذي يتم استدعاؤه وتنفيذه تلقائياً استجابة لحدث مثل INSERT أو UPDATE أو DELETE؟", options: ["العروض (Views)", "المشغلات (Triggers)", "القيود (Constraints)"], answer: 1 },
+                { q: "في الكلمات البرمجية للمشغلات (Triggers)، إلى ماذا تشير الكلمة المفتاحية (OLD)؟", options: ["تشير إلى صف القيم قبل حدوث الإجراء (UPDATE أو DELETE)", "تشير إلى صف القيم بعد حدوث الإجراء (INSERT أو UPDATE)", "تشير إلى أول صف تم إنشاؤه في الجدول عند التأسيس"], answer: 0 },
+                { q: "ماذا يحدث عند حذف صف في الجدول الرئيسي إذا كنا نستخدم القيود بعبارة ON DELETE CASCADE؟", options: ["يرفض الخادم الحذف لوجود صفوف مرتبطة", "يتم تعيين قيم المفتاح الخارجي في الجدول التابع إلى NULL", "يتم حذف جميع الصفوف المرتبطة به في الجدول التابع تلقائياً"], answer: 2 },
+                { q: "ما هو مبدأ أقل الصالحيات (Least Privilege - PoLP) المتبع عند تعريف سياسات الوصول لحسابات المستخدمين؟", options: ["منح المستخدمين الحد الأدنى من الوصول المطلوب لأداء وظائفهم فقط", "سحب جميع الصالحيات من المستخدمين وجعلها للمسؤول فقط", "منح جميع المستخدمين صالحية القراءة والكتابة بشكل افتراضي"], answer: 0 },
+                { q: "في نظام MySQL، أي من الأوامر التالية يستخدم لتعديل متغير نظام عام أثناء وقت التشغيل وضمان استمراره حتى بعد إعادة تشغيل الخادم؟", options: ["SET GLOBAL max_connections = 200;", "SET PERSIST max_connections = 200;", "SET SESSION max_connections = 200;"], answer: 1 },
+                { q: "أين يتم حفظ إعدادات المتغيرات المستمرة عند استخدام الأمر SET PERSIST في خادم قاعدة البيانات؟", options: ["في ملف mysqld-auto.cnf بتنسيق JSON", "في جدول النظام mysql.user بشكل مباشر", "في ملف التهيئة الرئيسي my.cnf كنص عادي"], answer: 0 },
+                { q: "ما هو السلوك الافتراضي للخادم عند محاولة اتصال عميل بكلمة مرور منتهية الصالحية وكان المتغير disconnect_on_expired_password=ON؟", options: ["يسمح له بالدخول ويطلب التغيير لاحقاً", "يقوم الخادم بفصل العميل وقطع الاتصال فوراً", "يضع العميل في وضع الحماية (Sandbox Mode) فقط"], answer: 1 },
+                { q: "ما هي وظيفة ميزة 'كلمة المرور المزدوجة' (Dual Passwords) عند إدارتها وتطبيقها على حسابات المستخدمين؟", options: ["تسمح للحساب بامتلاك كلمتي مرور (رئيسية وثانوية) لتغيير الكلمة تدريجياً دون توقف التطبيقات", "تتطلب كتابة كلمة المرور مرتين متتاليتين للتأكد من الهوية", "تمنع استخدام كلمات المرور القديمة نهائياً"], answer: 0 },
+                { q: "ما هو الكود البرمجي الصحيح لإنشاء مستخدم يسمى demo_user يغلق حسابه تلقائياً مؤقتاً بعد 5 محاولات دخول فاشلة؟", options: ["CREATE USER 'demo_user'@'localhost' FAILED_LOGIN_ATTEMPTS 5;", "CREATE USER 'demo_user'@'localhost' IDENTIFIED BY 'pass' FAILED_LOGIN_ATTEMPTS 5 PASSWORD_LOCK_TIME 5;", "ALTER USER 'demo_user'@'localhost' ACCOUNT LOCK;"], answer: 1 },
+                { q: "عند الاستعلام بـ SELECT VALID_PASSWORD_STRENGTH('password')، ما هي القيمة الرقمية التي تعبر عن مستوى القيمة (Medium)؟", options: ["القيمة 25", "القيمة 50", "القيمة 75"], answer: 1 },
+                { q: "في مستويات سياسة التحقق، ماذا تفرض السياسة من المستوى (MEDIUM Policy) على كلمة المرور الجديدة؟", options: ["الطول الأدنى فقط (8 أحرف كحد أدنى)", "أن تحتوي على أحرف صغيرة، كبيرة، رقمية، وخاصة", "أن تحتوي على شروط MEDIUM بالإضافة إلى عدم مطابقتها لملف القاموس"], answer: 1 },
+                { q: "ما هو جدول النظام (Grant Table) المسؤول عن تخزين الصالحيات والامتيازات الممنوحة للمستخدمين على مستوى الجداول والأعمدة؟", options: ["جدول mysql.user", "جدول mysql.db", "جدول mysql.tables_priv"], answer: 2 },
+                { q: "بعد تنفيذ أوامر منح الصالحيات GRANT، ما هو الأمر البرمجي اللازم تشغيله لتفعيل التغييرات فوراً في الخادم؟", options: ["FLUSH PRIVILEGES;", "RESET PERSIST;", "COMMIT;"], answer: 0 },
+                { q: "عند تفعيل خاصية الإلغاء الجزئي (Partial REVOKE) بواسطة المانح، ماذا يحدث للقيود المفروضة على الصالحية عند تمريرها؟", options: ["تُلغى القيود ويحصل المستلم على الصالحية كاملة", "تنتقل وتُورث نفس القيود تلقائياً إلى المستلم (Grantee)", "يعطي خادم قاعدة البيانات خطأ في القواعد البرمجية"], answer: 1 },
+            ],
+            "GMA101": [
+                { q: "ما هي معادلة المستقيم المار بنقطتين (1 , 1) و (2- , 5-)؟", options: ["y = 2X - 1", "y = X + 2", "y = 2X + 1"], answer: 0 },
+                { q: "بالنظر للشرط [2, 8] ينتمي لـ X، هل القيمة X = -1 معرفة للتابع f(X) = (X-2)/(8-X)؟", options: ["نعم، معرفة", "الجواب غير معرفة ضمن المجال", "معرفة عند الحدود فقط"], answer: 1 },
+                { q: "ما هي مجموعة التعريف الصحيحة للتابع الكسري: 1 / (X^2 + 1)؟", options: ["R {-1}", "R {-1, +1}", "R (مجموعة الأعداد الحقيقية بالكامل)"], answer: 2 },
+                { q: "ما هي المعادلة التفاضلية الناتجة عن حل y' - 3y = 0 عندما تكون X = 0 و y = 2؟", options: ["y = 2e^(3X)", "y = 3e^(2X)", "y = e^(3X) + 1"], answer: 0 },
+                { q: "ما هي مجموعة التعريف D_f للتابع التالي: f(X) = Log(X + 4)^2 + X^3؟", options: [" ]-∞, -4[ U ]-4, +∞[ ", " ]-∞, +∞[ ", " ]-4, +∞[ "], answer: 0 },
+                { q: "ما هي نهاية المتتالية التالية عند اللانهاية: U_n = (-1)^n؟", options: ["النهاية تساوي 1-", "النهاية تساوي 1+", "لا يوجد لها نهاية (متذبذبة)"], answer: 2 },
+                { q: "بالنظر للمتتالية: ... , 2.999 , 2.99 , 2.2 ، أي العبارات التالية تصف التابع؟", options: ["غير محدودة: لها حد أدنى هو 2", "محدودة من الأعلى بـ 3 ومن الأدنى بـ 2", "محدودة من الأعلى بـ 2 ومن الأدنى بـ 3"], answer: 1 },
+                { q: "أوجد المشتق الثاني (y'') للتابع المثلثي التالي: y = cos(7X + 1)؟", options: ["y'' = -7 sin(7X + 1)", "y'' = -49 cos(7X + 1)", "y'' = 49 cos(7X + 1)"], answer: 1 },
+                { q: "بالنظر للمجال المفتوح ]0, 1[، ما هو الحد الأدنى الصغير (Min) لهذا التابع؟", options: ["Min 0", "Min 1", "غير ذلك (لأن المجال مفتوح فلا يوجد قيمة صغرى محددة داخله)"], answer: 2 },
+                { q: "احسب برمجياً مجموع الأعداد الصحيحة المتسلسلة من الرقم 1 إلى الرقم 166؟", options: ["13,861", "27,722", "13,778"], answer: 0 },
+                { q: "إذا كان k يمثل نهاية (4/3)^n عند اللانهاية، و L يمثل نهاية (3/4)^n عند اللانهاية، فأي العلاقات التالية صحيحة؟", options: ["k > L (لأن k تسعى للانهاية و L تسعى للصفر)", "L > k", "L = k"], answer: 0 },
+                { q: "ما هو الوصف الصحيح للمتتالية 1/n المعرفة على المجال المفتوح نصف مغلق ]0, 5]؟", options: ["محدودة من الطرفين", "غير محدودة: لها حد أدنى هو 1/5 وليس لها حد أعلى (لأنها تسعى للانهاية عند الصفر)", "لها حد أعلى هو 5 وليس لها حد أدنى"], answer: 1 },
+                { q: "أوجد نقاط التماس للمنحني X^4 - 8X^2 + 5؟", options: ["(0 , 5) و (2- , 11-) و (2 , 11-)", "(0 , 0) و (1- , 5-) و (1 , 5-)", "(2 , 2) و (4- , 11-)"], answer: 0 },
+                { q: "أوجد قيمة X الحسابية التي تحقق المعادلة اللوغاريتمية التالية: Log(5) - Log(3) = Log(2X)؟", options: ["X = 5/3", "X = 5/6", "X = 6/5"], answer: 1 },
+                { q: "ما هو ناتج حساب التكامل المحدد التالي: تكامل من 1- إلى 1 للدالة e^X؟", options: ["e - 1/e", "e + 1/e", "e^2 - 1"], answer: 0 }
+            ],
+
+            "IOS203": [
+                { q: "ما هو المكون الأساسي لنظام تشغيل لينوكس المسؤول عن تقديم وظائف الحوسبة الأكثر حيوية وعمقاً؟", options: ["The Utilities", "The User Interface", "The Kernel"], answer: 2 },
+                { q: "بماذا تتميز توزيعات المؤسسات (Enterprise versions) مثل RHEL مقارنة بتوزيعات المجتمع (Community versions)؟", options: ["توزيعات تجارية تتوفر عبر اشتراك ومدفوعة ولا تعتمد على دعم المجتمع", "توزيعات مجانية بالكامل ومفتوحة المصدر ولا تتطلب أي تراخيص", "توزيعات تفشل دائماً في بناء واجهات سطر الأوامر حكماً"], answer: 0 },
+                { q: "ما هي الأداة البرمجية (Package Management) الافتراضية التي تستخدمها توزيعة CentOS 7 لإبقاء النظام محدثاً؟", options: ["YUM (yellowdog updater modified)", "RPM Database", "Tarballs build instructions"], answer: 0 },
+                { q: "كم عدد الكونسولات الافتراضية الفيزيائية (Virtual Consoles) التي توفرها التوزيعات المبنية على RedHat للمستخدمين؟", options: ["كونسول واحد فقط", "أربعة كونسولات", "ستة كونسولات (6 virtual consoles)"], answer: 2 },
+                { q: "ما هو خيار (Option) أمر ls المسؤول عن عرض جميع الملفات بما فيها الملفات المخفية (Hidden Files)؟", options: ["ls -d", "ls -a", "ls -1"], answer: 1 },
+                { q: "أي من الأوامر التالية يُستخدم برمجياً داخل الصدفة (Shell) لمعرفة المستخدم الحالي ومعرف الحساب والغروب الأساسي؟", options: ["whoami", "who am i", "id"], answer: 2 },
+                { q: "ما هي الصيغة البرمجية الصحيحة لتنفيذ عملية حسابية عددية مباشرة داخل بيئة الصدفة bash؟", options: ["echo 5+3", "echo $((5+3))", "echo $HISTSIZE+3"], answer: 1 },
+                { q: "في بنية شجرة مجلدات لينوكس، ماذا يحتوي المجلد المسمى `/etc` بصفة أساسية؟", options: ["الملفات غير القابلة للمشاركة والخاصة بالإقلاع مثل النواة", "ملفات الإعدادات المركزية للنظام (Core configuration files)", "ملفات المكاتب البرمجية والمشغلات حكماً"], answer: 1 },
+                { q: "ما هو المجلد المخصص للمستخدم الجذر (Superuser) ليكون مجلداً شخصياً (Home directory) خاصاً به؟", options: ["/home", "/root", "/sbin"], answer: 1 },
+                { q: "ما هو الفرق البرمجي والتشغيلي بين المجلدين `/bin` و `/sbin` في نظام لينوكس؟", options: ["/bin يحتوي على ملفات فارغة و /sbin يحتوي ملفات معبأة", "/bin يحتوي على الأوامر الأكثر أهمية، بينما /sbin يحتوي على برمجيات ثنائية لا ينفذها إلا الـ root أو مستخدم sudo", "/sbin مخصص لمشاركة أنظمة الملفات عبر الشبكة فقط"], answer: 1 },
+                { q: "أي من مكونات ومعطيات الملف التالية لا يتم تخزينه مطلقاً داخل جدول الفهرسة العقدية (Inode table) الخاص بالملف؟", options: ["حجم الملف والصلاحيات وأوقات التعديل", "اسم الملف (File name) وموقعه الدليلي", "مؤشرات أماكن كتل البيانات على القرص الصلب"], answer: 1 },
+                { q: "ما هو الفارق الجوهري عند إنشاء الرابط الثابت (Hard link) والرابط اللين (Soft link) في نظام لينوكس؟", options: ["الرابط الثابت ينشئ ملفاً جديداً كلياً، واللين يحذفه", "الرابط الثابت يشير إلى نفس رقم الـ Inode، بينما اللين هو ملف ينشئ خارطة طريق لاسم مسار آخر وله Inode مستقل", "الرابط اللين يبقى سليماً مائة بالمائة حتى لو تم حذف الملف الأصلي أو نقله"], answer: 1 },
+                { q: "أي الأوامر التالية يُستدعى برمجياً للبحث الفوري السريع عن ملفات تطابق نمطاً معيناً اعتماداً على قاعدة بيانات مسبقة البناء؟", options: ["find command", "locate command", "grep command"], answer: 1 },
+                { q: "ما هي الأوضاع الثلاثة الرئيسية (Modes) التي يعتمد عليها محرر النصوص الفوري Vim؟", options: ["Graphical, Text, Bash Modes", "Command mode, Insert mode, Ex mode", "Read, Write, Execute Modes"], answer: 1 },
+                { q: "أثناء استخدام محرر Vim، أي من الأوامر التالية يُنفذ في طور الـ Ex mode للحفظ الإجباري والتأكيدي دون الخروج؟", options: [":q!", ":w!", ":wq"], answer: 1 },
+                { q: "أين يتم حفظ وتخزين سجل الأوامر (History) بالكامل بعد إغلاق وتسجيل الخروج من جلسة صدفة bash الحالية؟", options: ["في مجلد /etc/login.defs", "داخل الملف النصي المخفي `~/.bash_history`", "في ذاكرة الكاش المؤقتة للنواة"], answer: 1 },
+                { q: "ما هو المدلول الفعلي لصلاحية التنفيذ (x) عندما يتم تطبيقها برمجياً على مجلد (Directory) وليس على ملف؟", options: ["السماح للمستخدم بفتح وقراءة محتويات الملفات داخله", "السماح للمستخدم بدخول المجلد وجعله مجلداً للعمل الحالي (cd)", "السماح بحذف سلسلة المجلدات الفارغة أوتوماتيكياً"], answer: 1 },
+                { q: "ما هي القيمة الرقمية الثمانية (Octal notation) المقابلة لسلسلة الصلاحيات الحرفية التالية: `rwxr-x--x`؟", options: ["751", "762", "701"], answer: 0 },
+                { q: "إذا كان قناع المستخدم الافتراضي (Umask) يساوي 0022، فما هي الصلاحيات التلقائية الممنوحة للمجلدات الجديدة المنشأة؟", options: ["rw-rw-r--", "rwxrwxr-x (أو ما يقابل القيمة الرقمية 755)", "rwxrwxrwx"], answer: 1 },
+                { q: "ما هي الصلاحية الخاصة (Special Permission) المطبقة على المجلدات والتي تمنع المستخدمين من حذف أي ملفات لا يملكونها؟", options: ["Set User ID (SUID)", "Set Group ID (SGID)", "Sticky bit"], answer: 2 },
+                { q: "ما هو الترتيب التسلسلي البرمجي لقراءة ملفات بدء التشغيل عند استدعاء صدفة تفاعلية من نمط (Login Shell)؟", options: ["تقرأ الملف ~/.bashrc أولاً ثم /etc/bashrc", "تقرأ أولاً /etc/profile ثم ~/.bash_profile ومنه إلى ~/.bashrc ثم /etc/bashrc", "تقرأ ملفات الـ alias وتتجاهل بقية المتغيرات"], answer: 1 },
+                { q: "في سكربتات bash، ماذا يمثل المتغير المبرمج المرموز له بـ `$#` عند تمرير الوسائط (Arguments)؟", options: ["اسم السكربت الحالي الجاري تشغيله", "عدد أو إجمالي الوسائط الممررة للسكربت (Count of all arguments)", "كود حالة الخروج للتأكد من نزاهة التعليمات"], answer: 1 },
+                { q: "ما هو رقم القناة (Channel) والاسم الرمزي المخصص في نظام لينوكس لإعادة توجيه رسائل الأخطاء (Error messages)؟", options: ["القناة 0 وهي Stdin", "القناة 1 وهي Stdout", "القناة 2 وهي Stderr"], answer: 2 },
+                { q: "أي من المشغلات والرموز التالية يُستخدم لإعادة توجيه كافة المخرجات (Stdout و Stderr معاً) إلى ملف واحد؟", options: ["&>", ">>", "<"], answer: 0 },
+                { q: "أي من الفلاتر البرمجية التالية (Linux Filters) يُستدعى للبحث عن الأسطر التي (لا تحتوي حتماً) على نمط معين؟", options: ["grep -n", "grep -v", "grep -c"], answer: 1 },
+                { q: "ما هي الوظيفة المخصصة لأداة سطر الأوامر (Te) عند دمجها داخل الأنابيب (Pipes)؟", options: ["توجيه الأخطاء فقط وتحويلها لملف /dev/null", "استقبال البيانات من القناة 0 وتوجيه المخرج (Stdout) لعدة أهداف (ملف وقناة تالية بالتوازي)", "فرز الأسطر وعزل الخانات بناءً على الفواصل المحددة"], answer: 1 },
+                { q: "ما هو الخيار المدمج مع أداة الأرشفة tar والمسؤول عن (فك ضغط واستخراج الأرشيف المدمج بغاز gzipped تزامناً مع المعاينة)؟", options: ["tar czf", "tar xvf", "tar xzf"], answer: 2 },
+                { q: "ما هي الخطوات الثلاث القياسية المتبعة بالترتيب لبناء وتثبيت البرمجيات انطلاقاً من ملفات الـ Tarballs؟", options: ["make ثم configure ثم reboot", "./configure ثم make ثم sudo make install", "rpm -i ثم yum install ثم update"], answer: 1 },
+                { q: "أين يوجد المجلد الفيزيائي الحاضن لقواعد البيانات الخاصة بحزم الـ RPM المثبتة على السيرفر؟", options: ["/etc/yum.repos.d", "/var/lib/rpm", "/etc/yum.conf"], answer: 1 },
+                { q: "ماذا يطلق على العمليات (Processes) الخلفية غير المرتبطة بترمينال أو شاشة تفاعلية وتعمل تلقائياً كجزء من وظائف النظام؟", options: ["Interactive processes", "Daemon processes (وتنتهي أسماؤها بحرف d)", "Systemd process ذات المعرف صفر"], answer: 1 },
+                { q: "ماذا ينتج برمجياً عن قيام عملية ما باستدعاء دالة التفريع (Fork system call) في نظام لينوكس؟", options: ["استبدال المساحة الحالية من الذاكرة ببرنامج جديد كلياً دون توليد معرف جديد", "إنشاء نسخة مطابقة تماماً من العملية الحالية تدعى (Child process) وتملك معرفاً فريداً PID جديداً", "إرسال إشارة SIGKILL فورية لإنهاء السيرفر"], answer: 1 },
+                { q: "ما هو الرقم والرمز البرمجي القياسي للإشارة الملقبة بـ (Absolute kill) والتي تجبر النواة على إيقاف وتدمير العملية فوراً؟", options: ["الإشارة رقم 2 وهي SIGINT", "الإشارة رقم 15 وهي SIGTERM", "الإشارة رقم 9 وهي SIGKILL (أو -9)"], answer: 2 },
+                { q: "ما هو الفارق الجوهري والتشغيلي المباشر بين أمري المراقبة والتحكم بالعمليات `ps` و `top`؟", options: ["ps يعرض العمليات الساكنة فقط و top يعرض الـ Daemons حتماً", "ps يعطي لقطة ثابتة (Snapshot) للعمليات وقت التنفيذ، بينما top أداة تفاعلية تراقب وتحدث البيانات بشكل فوري ومستمر", "pkill يعمل بناءً على المعرف الحركي PID وأمر kill يعمل بناءً على الاسم"], answer: 1 }
+            ],
+            "IOS201": [
+                { q: "ما هي الطبيعة البنيوية التي تتألف منها بيئة نظام التشغيل الشبكي بين الأجهزة؟", options: ["ارتباط وثيق جداً بالعتاد الصلب المشترك", "مجموعة أجهزة ترتبط ارتباطاً غير وثيق وتتصل عبر واجهات خارجية", "تعتمد على معالجات متطابقة تتشارك الذاكرة الحية حتماً"], answer: 1 },
+                { q: "أي من أنواع شبكات نظم التشغيل تتميز بأن الأجهزة فيها متكافئة وتؤدي وظائف الزبون والمخدم معاً في نفس الوقت؟", options: ["شبكات زبون - مخدم", "شبكات العناقيد الموزعة", "شبكات الند للند (Peer-to-Peer)"], answer: 2 },
+                { q: "في مكونات نظام التشغيل الشبكي، أي الأنظمة يعتبر شفافاً تماماً للمستثمر، ولا يحتفظ بأي معلومات، ويدير الوصلات بين أنظمة الملفات المحلية؟", options: ["أنظمة الملفات الموزعة (مثل DFS لويندوز و NFS للينوكس)", "نظام الدخل والخرج الأساسي BIOS", "مخزن بيانات الدليل العام للأكتيف دايركتوري"], answer: 0 },
+                { q: "أي من الميزات التالية تُعد من الخصائص الفريدة لنظام التشغيل لينوكس مقارنة بنظام ويندوز؟", options: ["ارتفاع تكاليف الرخص التي تزداد مع عدد المستخدمين", "نظام مفتوح المصدر، مجاني، وتتم إدارته أساساً بأوامر سطرية عبر صفحات man و info", "توفر تعريفات العتاد الصلب الحديث فوراً وبشكل أسرع من أي نظام آخر"], answer: 1 },
+                { q: "في بيئة نظام التشغيل ويندوز، كيف يتم تأمين خدمة الوصول عن بعد (Remote Access) للمستخدمين؟", options: ["تأتي مدمجة بالكامل مع النواة ولا تحتاج لأي إعداد", "يتم التعامل معها حصرياً عبر بروتوكول SSH التلقائي", "يجب تنصيب وإعداد خدمة الوصول عن بعد (Terminal Services)"], answer: 2 },
+                { q: "لتنظيم عملية تبريد صالة المخدمات في مراكز المعطيات، كيف يتم تقسيم الممرات الفيزيائية؟", options: ["ممرات موحدة تشمل الإضاءة الباردة والساخنة معاً", "ممرات باردة تقابل مقدمات الخزن، وممرات ساخنة تطرح الهواء الساخن للأعلى", "ممرات أفقية تحت الأرضية المستعارة وممرات شاقولية في الأسقف"], answer: 1 },
+                { q: "ما هو الفارق البرمجي والتشغيلي الأساسي بين نظامي عدم انقطاع التيار الكهربائي (Line interactive) و (Online)؟", options: ["Online يأخذ طاقته من تيار المدينة مباشرة ويشحن البطارية بالتوازي", "Line interactive يعتمد على تيار متناوب ناتج عن دارة لا ينقطع فيها التيار ويُستخدم للأحمال العالية", "Line interactive يأخذ طاقته من تيار المدينة مباشرة، بينما Online ينتج تياراً متناوباً عن دارة لا ينقطع فيها التيار للأحمال العالية"], answer: 2 },
+                { q: "ما هي غرفة مركز المعطيات المخصصة للربط بين كابلات المركز وكابلات خارج البناء، وتوضع خارج غرفة الحاسوب لمنع دخول فنيي مزودي الخدمة؟", options: ["منطقة التوزيع الرئيسية (MDA)", "غرفة الدخول (Entrance Room)", "غرفة الاتصالات (TR)"], answer: 1 },
+                { q: "حسب معيار بناء مراكز المعطيات TIA-942، ما هي نسبة التوافرية (Availability) السنوية التي يحققها المستوى الثالث (Tier 3)؟", options: ["99.671%", "99.741%", "99.982%"], answer: 2 },
+                { q: "أي مستويات معيار TIA-942 يتميز بالتسامح الكامل مع الأخطاء (Fault Tolerant)، ويحتوي على ممرات توزيع طاقة وتبريد نشطة (2 Active)، وتكرار بمستوى 2N؟", options: ["المستوى الثاني (Tier 2)", "المستوى الثالث (Tier 3)", "المستوى الرابع (Tier 4)"], answer: 2 },
+                { q: "كم يبلغ زمن الانقطاع السنوي المسموح به (Downtime) في مركز معطيات مصنف وفق المستوى الأول (Tier 1)؟", options: ["28.8 ساعة", "22.0 ساعة", "1.6 ساعة"], answer: 0 },
+                { q: "ماذا يطلق على ميزة المخدم العتادية التي تسمح باستبدال المكونات التالفة (كالأقراص والمراوح) دون الحاجة لإطفاء المخدم أو إيقاف النظام؟", options: ["التسامح مع الأخطاء (Fault Tolerance)", "التبديل الساخن (Hot-Swapping)", "التناظر المرأوي (Mirroring)"], answer: 1 },
+                { q: "في عتاد اللوحة الأم للمخدم، ما هي وظيفة شريحة الجسر الشمالي (Northbridge) ضمن مجموعة الرقاقات؟", options: ["تصل أجهزة الإدخال والإخراج بالمعالج والذاكرة، ولا تصدر حرارة", "توصل المعالج والذاكرة وكرت الشاشة مع بعضهم، وتحدد نوع الذاكرة وحجمها وتصدر حرارة عالية", "تتحكم ببروتوكولات النقل الشبكي وتدير منافذ الـ USB حكماً"], answer: 1 },
+                { q: "ما هي الذاكرة البرمجية الداخلية المستقلة عن نظام التشغيل، والتي تحتوي الرماز الضروري للتحكم بالأجهزة وعلاقتها بالنظام وتخزن في رقاقة PROM؟", options: ["ذاكرة الكاش (Cache Memory)", "نظام الدخل والخرج الأساسي (BIOS)", "الذاكرة العشوائية الحية (RAM)"], answer: 1 },
+                { q: "لماذا تم تصميم وتطوير بروتوكول الشبكة (SSH) ليكون بديلاً برمجياً مباشراً لبروتوكول التحكم عن بعد التقليدي (Telnet)؟", options: ["لأن Telnet لا يدعم نقل الملفات الثنائية الكبيرة", "لأن Telnet ينقل اسم المستخدم وكلمة السر كنص واضح مما يسهل الاختراق، بينما SSH يشفر البيانات لحمايتها", "لأن SSH يعمل في الطبقة الفيزيائية للنموذج osi"], answer: 1 },
+                { q: "أي من البرمجيات التالية يُطلق عليها اسم (البرمجيات الوسطى Middleware) وتعمل كوسيط اتصال بين مخدمات المعطيات والمستخدمين؟", options: ["مخدمات الويب (Web Servers)", "مخدمات التطبيقات (Application Servers)", "المخدم الوسيط (Proxy Server)"], answer: 1 },
+                { q: "ما هو الفارق البرمجي الجوهري بين متحكم رايد البرمجي (Software RAID) ومتحكم رايد العتادي (Hardware RAID)؟", options: ["المتحكم البرمجي أسرع بـ 100 مرة في عمليات مسح الكتل وتصحيحها", "المتحكم العتادي يحتوي على معالج خاص وذاكرة خابية فيقلل الحمل على معالج الحاسب ويقدم زمن استجابة أفضل", "المتحكم البرمجي يوجه أساساً لبيئة المؤسسات الكبيرة والمخازن الضخمة"], answer: 1 },
+                { q: "أي من مستويات مصفوفات الأقراص RAID يعتمد على (توزيع المعطيات على مستوى الكتلة فقط) دون أي تسامح مع الأخطاء ويضمن كفاءة تخزين 100%؟", options: ["RAID 0", "RAID 1", "RAID 5"], answer: 0 },
+                { q: "في مصفوفة أقراص التناظر المرأوي RAID 1، كم تبلغ نسبة كفاءة التخزين الفعلية للمعطيات؟", options: ["100% لا يوجد هدر", "50% بسبب تكرار المعطيات على زوج من الأقراص", "تتغير حسب معادلة S*(N-1)"], answer: 1 },
+                { q: "أي من مستويات RAID يعتبر الأكثر شعبية؛ كونه يعتمد على التوزيع على مستوى الكتلة مع توزيع خانة الزوجية (Parity) ويحتاج 3 أقراص على الأقل؟", options: ["RAID 3", "RAID 4", "RAID 5"], answer: 2 },
+                { q: "كم عدد الأقراص كحد أدنى المطلوب توفرها برمجياً لبناء مصفوفة من المستوى RAID 6 أو المستوى المركب RAID 10؟", options: ["قرصان (2 الأقراص)", "3 أقراص", "4 أقراص على الأقل"], answer: 2 },
+                { q: "ما هي الآلية المعتمدة في معالجة أخطاء رايد والتي تعمل كإجرائية خلفية تمسح الأقراص الفيزيائية للبحث عن الأعطال وفحص اتساق المعطيات؟", options: ["مصفوفة التسريع (Cache Array)", "مراقب الوثوقية الأوتوماتيكي (ARM)", "تقنية تتبع الكتل المتغيرة (CBT)"], answer: 1 },
+                { q: "في نموذج osi المكون من 7 طبقات، ما هي الطبقة المسؤولة عن (القواعد الصرفية والدلالية، تمثيل بنى المعطيات، الضغط والتشفير)؟", options: ["طبقة التطبيقات (Application layer)", "طبقة التقديم (Presentation layer)", "طبقة الجلسة (Session layer)"], answer: 1 },
+                { q: "ما هي الوظيفة والمسؤولية المحددة لبروتوكول (ARP) ضمن عائلة بروتوكولات TCP/IP القياسية؟", options: ["إدارة الأخطاء ورسائل المساعدة في التوجيه", "إيصال المعطيات غير الموثوقة بأفضل سرعة ممكنة", "ترجمة عناوين بروتوكول الإنترنت (IP) إلى العناوين الفيزيائية (MAC)"], answer: 2 },
+                { q: "ماذا يطلق على التقنية البرمجية في نظام التشغيل الشبكي للمخدم والتي تسمح بإعداد بطاقات شبكية متعددة لتعمل معاً لتوزيع العبء وتحقيق التسامح؟", options: ["Nic teaming أو nic bonding", "Server NIC Network Hub", "Passive components sharing"], answer: 0 },
+                { q: "ما هو الفارق الجوهري في آلية توجيه رزم المعطيات بين جهاز المجمع (Hub) وجهاز المبدل (Switch)؟", options: ["المجمع يعمل في الطبقة الثالثة والمبدل في الطبقة الأولى حتماً", "المجمع يسير الرزم لكافة منافذه دون وجهة، بينما المبدل يرسل الرزم لوجهتها المحددة بسرعة ويحد من التصادم", "المبدل لا يحتاج لطاقة كهربائية لتشغيله عكس المجمع"], answer: 1 },
+                { q: "يتكون الليف الضوئي (Fiber Optic) في كبلات الألياف الضوئية هندسياً من ثلاثة أجزاء رئيسية هي بالترتيب من الداخل للخارج:", options: ["نواة زجاجية، غلاف زجاجي يعكس الضوء (cladding)، غلاف بلاستيكي (buffer coating)", "غلاف بلاستيكي، سلك نحاسي محوري، شبكة حماية معدنية", "مأخذ RJ45، لوحة توزيع، موصل BNC"], answer: 0 },
+                { q: "ما هي طبيعة عمل منظومة (التخزين المتصل بالشبكة NAS) وكيف يتم تصدير وملفات التخزين عبرها؟", options: ["تتصل بالمخدم مباشرة بدون شبكة وتعتبر نظاماً تقليدياً بسيطاً", "شبكة مستقلة تماماً مخصصة للتخزين وتتعامل بالكتل المنطقية وليس الملفات", "مخدم متصل بشبكة محلية لتشارك الملفات، ويستخدم بروتوكول tcp/ip ويصدر الملفات عبر NFS أو CIFS"], answer: 2 },
+                { q: "تتميز شبكات مناطق التخزين (SAN) بأن المخدمات المرتبطة بها تتعامل مع وحدات التخزين الخارجية على أساس أنها:", options: ["أقراص صلبة متصلة معها بشكل مباشر وتنفذ للمعطيات عبر الكتل المنطقية وليس الملفات", "مجلدات شبكية مشتركة غير شفافة للمستثمر", "ملفات نصية بسيطة تعتمد على بروتوكول HTTP"], answer: 0 },
+                { q: "في مكدس بروتوكول القناة الليفية FC المكون من 5 طبقات، أي الطبقات تعتبر مسؤولة عن (تأطير المعطيات، العنونة، التحكم بالتدفق وكشف الخطأ)؟", options: ["الطبقة الفيزيائية FC-0", "طبقة تأطير المعطيات ونمط الخدمة FC-2", "الطبقة العليا FC-4"], answer: 1 },
+                { q: "ما هي ميزة خدمات النمط (Class 3) في بروتوكول القناة الليفية FCP والتي جعلتها النمط الأكثر استخداماً في الشبكة؟", options: ["تؤسس اتصالاً مخصصاً وتتأكد من ترتيب كافة الأطر تلقائياً", "تقيم رابطة افتراضية وتخصص 254 دارة لتطبيقات الفيديو", "خدمات اتصال غير مخصص، ولا تأكد من وصول الرسائل ولا إعلام بإهمال الأطر، فتستخدم موارد الشبكة بالشكل الأمثلي"], answer: 2 },
+                { q: "ما هي السمة البرمجية المميزة لعملية النسخ الاحتياطي بطريقة (صورة طبق الأصل Image Backup) مقارنة بنسخ الملفات العادي؟", options: ["تتضمن الملفات مع البيانات الوصفية للنظام وتحدد الكتل التي تغيرت وتسمح بتصفحها وسحب ملفات كأنها سواقة أقراص", "تسبب حملاً زائداً كبيراً على المخدم لأنها تقرأ المجلدات وتحدد مكانها يدوياً مع كل عملية", "تؤدي دائماً لخسارة نصف المساحة التخزينية المتاحة للأقراص"], answer: 0 },
+            ],
+
+            "IWB101": [
+                { q: "ما هو الخيار الذي لا يعتبر من الطرق التي يجري استخدامها لقياس مدى نجاح الإعلان وإجراء تحليل الفائدة-الكلفة ومن أجل تسعير الإعلانات؟", options: ["استطلاع الرأي حول عدد مشاهدي الإعلان", "الشراء الفعلي", "تسعير الإعلان بالاعتماد على النقر والولوج", "CPM"], answer: 0 },
+                { q: "ما هو أفضل مكان من أجل وضع الإعلان في صفحة الوب؟", options: ["في الزاوية اليمنى العليا للصفحة", "في الزاوية اليمنى السفلى للصفحة", "في أعلى الصفحة", "في أسفل الصفحة"], answer: 1 },
+                { q: "أي من المتطلبات التالية يجب تجنبها عند تصميم إعلان على الإنترنت؟", options: ["يجب أن لا تكون الإعلانات مخصصة وأن تكون موجهة إلى عموم المستهلكين", "يجب أن تكون الإعلانات جذابة بصرياً", "يجب أن يكون المحتوى ذو قيمة بالنسبة للمستهلكين", "يجب أن يكون للإعلانات ارتباط انسيابي بعملية الطلب"], answer: 0 },
+                { q: "ما هو نوع الاستراتيجية التالية: عندما يكون التاجر قادراً على تحديد مواصفات الشخص الذي سيزور الموقع ويجري عرض دعاية مخصصة بناءً على هذه المواصفات؟", options: ["استراتيجية السحب السلبي Passive Pull Strategy", "استراتيجية الدفع الفعال Active Push Strategy", "استراتيجية العرض المرتبط للإعلان Associated Ad Display Strategy", "استراتيجية الإعلان بوصفه سلعة Ads as a Commodity"], answer: 2 },
+                { q: "أي مما يلي يعتبر نوعاً من أنواع نظم المعلومات المتبادلة بين الشركات؟", options: ["تبادل البيانات إلكترونياً", "تحويل الودائع الإلكترونية", "النماذج الإلكترونية", "جميع ما سبق"], answer: 3 },
+                { q: "ما هو المجال الذي لا يعتبر من المجالات الأساسية التي تهتم بها التجارة الإلكترونية؟", options: ["علوم الكمبيوتر وأنظمة المعلومات الإدارية", "الرياضيات والإحصاء", "الاقتصاد والتمويل والمحاسبة", "التسويق ونفسية وسلوك المستهلك"], answer: 1 },
+                { q: "ما هو الخيار الذي لا يعتبر من الحدود التقنية التي تقف عندها التجارة الإلكترونية؟", options: ["لا يوجد ما يكفي من البائعين والمشترين في معظم التطبيقات لعمليات تجارة إلكترونية مريحة", "وجود افتقار في أمن النظم والوثوقية والتقييس وبعض البروتوكولات في الاتصالات", "صعوبة تكامل برمجيات التجارة الإلكترونية والإنترنت مع بعض التطبيقات الموجودة وقواعد المعطيات", "عدم كفاية عرض المجال المستخدم في الاتصالات"], answer: 0 },
+                { q: "ما هو الخيار الذي لا يعتبر من الحدود غير التقنية التي تقف عندها التجارة الإلكترونية؟", options: ["لا تسمح التجارة الإلكترونية للمستهلك بإعادة المنتج الذي اشتراه في حال عدم رضاه عنه", "قد تقضي التجارة الإلكترونية إلى انهيار العلاقات الإنسانية", "أن كلفة تطوير التجارة الإلكترونية قد تكون عالية جداً", "الأمن والخصوصية"], answer: 0 },
+                { q: "ما هو نوع التجارة الإلكترونية المستخدمة في المثال التالي: تقوم شركة تصنيع سيارات بشراء القطع من مورديها باستخدام مواقعهم الإلكترونية؟", options: ["C2C", "C2B", "B2C", "B2B"], answer: 3 },
+                { q: "ما هو نوع التجارة الإلكترونية المستخدمة في المثال التالي: يقوم شخص ببيع سيارته الخاصة إلى شخص آخر باستخدام موقع إلكتروني؟", options: ["B2C", "B2B", "C2C", "C2B"], answer: 2 },
+                { q: "إن التعبير 'أداة للتعبير عن رغبة الشركات والمستهلكين والإدارة لتخفيض النفقات وتحسين جودة البضائع وزيادة سرعة توفير الخدمات في آن واحد' هو تعريف للتجارة الإلكترونية من منظور:", options: ["الخدمات", "الاتصالات", "إجراءات العمل", "الاتصال المباشر"], answer: 0 },
+                { q: "ما هو نوع التجارة الإلكترونية المستخدمة في المثال التالي: يقوم موظفو شركة بتقديم إجازاتهم الإدارية من خلال موقع الإنترانت الخاص بالشركة؟", options: ["C-Commerce", "E-Government", "M-Commerce", "B2E"], answer: 3 },
+                { q: "شركة Amazon.com تبيع الكتب على الإنترنت حيث يجري توصيلها إلى الزبائن من قبل شركة الشحن FedEx ويجري الدفع باستخدام بطاقات الاعتماد المصرفية. هذا المثال يعبر عن:", options: ["تجارة تقليدية traditional commerce", "تجارة إلكترونية جزئية partial e-commerce", "تجارة إلكترونية صرفة pure e-commerce", "تجارة إلكترونية افتراضية Virtual commerce"], answer: 1 },
+                { q: "ما هو الخيار الذي لا يعتبر من فوائد التجارة الإلكترونية العائدة على الشركات؟", options: ["توسع التجارة الإلكترونية مكان السوق إلى الأسواق العالمية والمحلية بإنفاق الحد الأدنى من رأس المال", "نقل التجارة الإلكترونية الزمن بين إنفاق رأس المال والحصول على المنتجات والخدمات", "تدعم التجارة الإلكترونية جهود إعادة تنظيم إجراءات العمل وهندسة الأعمال", "تمكن التجارة الإلكترونية عدداً أكبر من الأفراد من العمل في المنازل"], answer: 3 },
+                { q: "إن التعبير 'إمكانات شراء وبيع المنتجات والمعلومات من خلال الإنترنت ووسائل الاتصال المباشر الأخرى' هو تعريف للتجارة الإلكترونية من منظور:", options: ["الاتصال المباشر", "الخدمات", "إجراءات العمل", "الاتصالات"], answer: 0 },
+                { q: "ما هو نوع التجارة الإلكترونية المستخدمة في المثال التالي: يقوم شخص بترجمة كتاب لصالح دار نشر ويتم التعامل بينهما بشكل إلكتروني؟", options: ["C2B", "B2B", "C2C", "B2C"], answer: 0 },
+                { q: "شركة تبيع برمجيات على الإنترنت ويجري توصيل البرمجيات للمشترين من خلال تحميلها بشكل مباشر من موقع الشركة ويجري الدفع باستخدام بطاقات الاعتماد. هذا مثال على:", options: ["تجارة تقليدية traditional commerce", "تجارة إلكترونية افتراضية virtual commerce", "تجارة إلكترونية صرفة pure e-commerce", "تجارة إلكترونية جزئية partial e-commerce"], answer: 2 },
+                { q: "توجد عدة أسباب منطقية لتقوم الشركات باستخدام EDI على الإنترنت. ما هو الخيار الذي لا ينتمي لهذه الأسباب؟", options: ["الإنترنت شبكة قابلة للوصول لعموم الناس مع وجود القليل من العقبات الجغرافية", "يمكن لاستخدام الإنترنت أن يختزل تكاليف الاتصالات بأكثر من 50%", "ارتباط نظام EDI التقليدي مع أنظمة ERP", "يمكن لنظام EDI على الإنترنت أن يكمل أو يحل محل تطبيقات نظام EDI التقليدي"], answer: 2 },
+                { q: "ما هو الخيار الذي لا يعتبر من أنواع تكنولوجيا الدفع Push Technology؟", options: ["التسليم الوسيط Intermediate Delivery", "التسليم غير المباشر Indirect Delivery", "التسليم بالجملة Aggregated Delivery", "التسليم بالخدمة الذاتية Self-service Delivery"], answer: 1 },
+                { q: "المصطلح الإداري الشهير ERP هو اختصار لـ:", options: ["Enter-organizational Repository Protocol", "Enterprise Resource for Production", "Enterprise Requirements Planning", "Enterprise Resource Planning"], answer: 3 },
+                { q: "معظم الشركات لم تستفد من نظام EDI التقليدي لعدة أسباب. ما هو الخيار الذي لا يعتبر من هذه الأسباب؟", options: ["ضرورة إعادة بناء العمليات التجارية لموافقة متطلبات نظام EDI", "ضرورة استخدام شبكة قيمة مضافة VAN", "عدم توفر الشبكات اللازمة لهذا النظام", "الحاجة إلى استثمار أولي ذي قيمة معتبرة"], answer: 2 },
+                { q: "ما هو الخيار الذي لا يعتبر من معوقات استخدام اليافطات الإعلانية (Banners)؟", options: ["صغر حجم وأبعاد اليافطة", "كبر حجم الملف والصور المتحركة", "الكمية المحدودة من المعلومات المتاحة", "صعوبة إيجاد المواقع التي تتيح أماكن لليافطات"], answer: 3 },
+                { q: "ما هو جزء سلسلة التوريد (Supply Chain) الذي يتضمن المداخل المتمثلة بالمواد والخدمات الآتية من الشركات الموردة؟", options: ["نشاطات الجزء السفلي", "النشاطات الخارجية", "النشاطات الداخلية", "نشاطات الجزء العلوي"], answer: 3 },
+                { q: "يمكن للإنترنت أن تدعم نظام EDI من خلال جميع الخيارات التالية ما عدا خياراً واحداً ما هو؟", options: ["يمكن استخدام غرف الدردشة كواسطة نقل رسالة EDI بدلاً من شبكة VAN", "يمكن استخدام البريد الإلكتروني كواسطة نقل رسالة EDI بدلاً من شبكة VAN", "يمكن للشركات استخدام خدمات الاستضافة لنظام EDI على الإنترنت", "يمكن للشركة بناء شبكة إكسترانت تمكن شركاء العمل من إدخال المعلومات بصيغة الوب"], answer: 0 },
+                { q: "حسب المعايير المتبعة لتصميم صفحات الوب، يجب ألا يتجاوز حجم ملف صورة اليافطة الإعلانية:", options: ["10 كيلوبايت", "50 كيلوبايت", "5 كيلوبايت", "20 كيلوبايت"], answer: 0 },
+                { q: "عند إجراء المزادات في الشركات من نمط (شركة-شركة) عن طريق وسيط، ما هو الخيار الذي لا يعتبر من الخدمات التي يقدمها الوسيط؟", options: ["امتلاك معلومات المزاد والتحكم بها", "إمكانيات البحث وصنع التقارير", "الفوترة والتجميع", "استطلاع السوق"], answer: 3 },
+                { q: "ما هو الخيار الذي لا يعتبر من فوائد التجارة الإلكترونية العائدة على المستهلكين؟", options: ["تمكن التجارة الإلكترونية الزبائن من التسوق خلال 24 ساعة في اليوم وطول العام ومن أي مكان", "نقل التجارة الإلكترونية من تكاليف الاتصالات مقارنة مع شبكات الـ VAN", "تسمح التجارة الإلكترونية للمستهلك بالحصول على معلومات موثوقة تفصيلية خلال ثوان", "تسمح التجارة الإلكترونية للمستهلكين بالتفاعل مع مستهلكين آخرين في المجتمعات الإلكترونية"], answer: 1 },
+                { q: "يجري تخصيص الكاتالوجات الحية على الإنترنت وفقاً لثلاثة أبعاد، ما هو الخيار الذي لا ينتمي لهذه الأبعاد؟", options: ["درجة التخصيص", "ديناميكية عرض المعلومات", "درجة تكامل الكاتالوجات مع العمليات التالية من العمل التجاري", "صعوبة برمجة الكاتالوجات والتكنولوجيا المستخدمة لذلك"], answer: 3 },
+                { q: "إن المبادرة من قبل المعلن بإرسال رسائل إلكترونية مباشرة للزبائن تندرج ضمن استراتيجية الإعلان المسماة:", options: ["الإعلان بوصفه سلعة", "استراتيجية العرض المرتبط للإعلان", "استراتيجية السحب السلبي", "استراتيجية الدفع الفعال"], answer: 3 },
+                { q: "تدعى العملية التي توافق فيها الشركة A على إظهار يافطة الشركة B مقابل إظهار الأخيرة لإعلان الشركة A بـ:", options: ["اليافطات العشوائية Random Banner", "مبادلة اليافطات Banner Swapping", "قاعدة اليافطات Banner Base", "تبادل اليافطات Banner Exchange"], answer: 1 },
+                { q: "يمكن ترتيب وسائط الإعلان التقليدية بحسب حصتها من إجمالي الإعلان من الأكبر إلى الأقل كما يلي:", options: ["التلفزيون ثم المجلات ثم الراديو ثم الصحف", "التلفزيون ثم الصحف ثم المجلات ثم الراديو", "التلفزيون ثم الراديو ثم الصحف ثم المجلات", "التلفزيون ثم الصحف ثم الراديو ثم المجلات"], answer: 3 },
+                { q: "إن المبادرة من قبل الزبون ليبحث بنفسه عن موقع ما تندرج تحت استراتيجية الإعلان المسماة:", options: ["الإعلان بوصفه سلعة", "استراتيجية السحب السلبي", "استراتيجية الدفع الفعال", "استراتيجية العرض المرتبط للإعلان"], answer: 1 },
+                { q: "ما هو الخيار الذي لا يعتبر من أنواع المزادات من نمط (شركة-شركة)؟", options: ["مزادات السلع", "المزادات الخاصة المقتصرة على الدعوات", "المزادات القطاعية", "المزادات المستقلة"], answer: 2 },
+                { q: "ما هو نوع التجارة الإلكترونية المستخدمة في المثال التالي: تقوم شركة الاتصالات الخلوية بإرسال دعاية معينة إلى مشتركيها بالهاتف الخلوي؟", options: ["E-Government", "B2E", "M-Commerce", "C-Commerce"], answer: 2 },
+            ],
+            "IPG203": [
+                { q: "ما هو المفهوم الذي يعبر عن إخفاء تفاصيل بنية بعض العناصر عن المكونات الأخرى وتوفير واجهات تخاطب مناسبة؟", options: ["الوراثة inheritance", "التغليف encapsulation", "تعدد الأشكال polymorphism"], answer: 1 },
+                { q: "عند عدم التصريح عن محدد الوصول لأعضاء الصف كالحقول والطرائق، فما هو المحدد الافتراضي لها؟", options: ["public", "protected", "private"], answer: 2 },
+                { q: "عند عدم التصريح عن محدد الوصول للصف (Class) ككل، فما هو المحدد الافتراضي المطبق عليه؟", options: ["private", "internal", "public"], answer: 1 },
+                { q: "يتم إنشاء غرض (Object) كمنتسخ من الصف عبر الكلمة المفتاحية `new` متبوعة باستدعاء لـ:", options: ["هادم الصف", "باني الصف constructor", "الخصائص التلقائية"], answer: 1 },
+                { q: "لكي نضمن سلامة التغليف البرمجي، يجب أن يبقى محدد الوصول للحقول (Fields) دائماً:", options: ["private", "public", "protected"], answer: 0 },
+                { q: "أي من مكونات الصف تشبه الحقول من حيث الاستخدام وتشبه الطرائق من حيث البنية وليس لها وسائط دخل؟", options: ["البناة", "الهوادم", "الخصائص properties"], answer: 2 },
+                { q: "ما هو الموصل (Accessor) المسؤول برمجياً عن طلب إسناد قيمة جديدة أو تعديل قيمة الحقل؟", options: ["get", "set", "value"], answer: 1 },
+                { q: "ما هي الصياغة البرمجية الصحيحة لتعريف (خاصية تلقائية) بالكامل وبدون شروط؟", options: ["public string name { set; get; }", "private string name = value;", "public string name get; set;"], answer: 0 },
+                { q: "ما هي السمة البرمجية الصحيحة لباني الصف (Constructor)؟", options: ["يجب استخدام الكلمة void مع توقيعه دائماً", "طريقة تحمل نفس اسم الصف تماماً ولا تعيد أي قيمة", "له محدد وصول برايفت دائماً ولا يمكن تجاوزه"], answer: 1 },
+                { q: "ما هي القيم الافتراضية التي يسندها الباني الافتراضي للمتغيرات العددية، المنطقية، ومتغيرات المرجع بالترتيب؟", options: ["null, false, 0", "0, null, false", "0, false, null"], answer: 2 },
+                { q: "في حال قيام المبرمج بتعريف باني واحد على الأقل يحتوي وسائط دخل، فماذا يفعل المترجم؟", options: ["يقوم باستدعاء الباني الافتراضي ضمنياً كالمعتاد", "لا يقوم المترجم باستدعاء باني افتراضي، ويجب تعريفه يدوياً عند الحاجة إليه", "يولد خطأ ترجمة فوري"], answer: 1 },
+                { q: "ما هو الرمز البرمجي الذي يسبق اسم الهادم (Destructor) لتمييزه عن الباني والطرائق الأخرى؟", options: ["الرمز (~)", "الرمز (#)", "الرمز (_)"], answer: 0 },
+                { q: "أي من العبارات التالية يُعد صحيحاً حول الاختلاف بين الباني والهادم؟", options: ["الباني له وسطاء دخل بينما الهادم يمكن عمل تحميل زائد له", "يمكن أن يكون للصف أكثر من باني، بينما لا يحتوي الصف إلا على هادم واحد فقط ليس له وسطاء دخل ولا محدد وصول", "الهادم يستدعيه المبرمج يدوياً دائماً"], answer: 1 },
+                { q: "العنصر الساكن (Static) يصرح عنه بالكلمة `static` ويتميز برمجياً بأنه:", options: ["يتبع للغرض وينشأ مع كل كائن جديد", "يتبع للصف المعرف ضمنه ويتم استخدامه مباشرة بدون الحاجة لإنشاء غرض", "يسمح باستخدام الكلمة this بداخله"], answer: 1 },
+                { q: "كم نسخة توجد من الحقل الساكن (Static Field) في الذاكرة لتتشارك قيمتها مع كل الصف؟", options: ["نسخة واحدة فقط", "نسخة مع كل غرض يتم إنشاؤه", "نسختان (واحدة للقراءة والأخرى للتعديل)"], answer: 0 },
+                { q: "لماذا يمنع كلياً استخدام الكلمة المفتاحية `this` مع الخصائص والطرائق والحقول الساكنة؟", options: ["لأنها تسبب تسريباً في الذاكرة العشوائية", "لأن this تُستخدم داخل جسم التابع كمرجع للغرض نفسه، والعناصر الساكنة لا تخص غرضاً محدداً", "لأن العناصر الساكنة تعتبر دائماً ثوابت محكمة"], answer: 1 },
+                { q: "متى يتم استدعاء الباني الساكن (Static Constructor) والمسؤول عن تهيئة الحقول الساكنة؟", options: ["تلقائياً لمرة واحدة فقط قبل إنشاء أول غرض من الصف أو استخدام أحد عناصره", "مع كل استدعاء جديد للطرائق الساكنة", "عند قيام مجمع النفايات بتدمير الصف"], answer: 0 },
+                { q: "ما هي الخاصية المميزة للصف الساكن (Static Class)؟", options: ["يمكن إنشاء أغراض منه بالكلمة new", "جميع عناصره ساكنة تماماً ولا يمكن إنشاء غرض منه ويستخدم لتجميع الثوابت والطرائق", "يسمح بوراثة صفوف ساكنة أخرى"], answer: 1 },
+                { q: "ما هي الأنماط التي تضم السلاسل المحرفية (Strings) والأغراض، وتقوم بتخزين (عنوان) لمكان المعطيات في الذاكرة؟", options: ["أنماط القيمة Value types", "أنماط المرجع Reference types", "البنى الساكنة Structs"], answer: 1 },
+                { q: "ما هو التجميع (Assembly) في بيئة دوت نت؟", options: ["ملف نصي لاحقته دائماً .css", "وحدة برمجية ذات لاحقة exe أو dll تنتج عن الرماز المصدري بلغة مايكروسوفت الوسيطة MSIL", "مجموعة فضاءات أسماء متداخلة"], answer: 1 },
+                { q: "في التصميم البرمجي، ماذا يطلق على امتالك صف لأعضاء من صفوف أخرى بحيث لو تدمر الغرض الأول تدمر الثاني تلقائياً؟", options: ["التركيب composition", "التجميع has a", "الوراثة المتعددة"], answer: 0 },
+                { q: "إذا تم التصريح عن أحد أجزاء الصفوف الجزئية (Partial Classes) بأنه مجرد `abstract` فكيف يتم التعامل مع الصف بكامله؟", options: ["يتجاهل المترجم هذا الجزء", "يتم التعامل مع الصف بأكمله كصف مجرد", "يصبح الصف محكم الإغلاق تلقائياً"], answer: 1 },
+                { q: "أي محددات الوصول يسمح باستخدام العنصر من قبل عناصر الصف نفسه ومن قبل عناصر الصفوف المشتقة (الابناء) فقط؟", options: ["private", "internal", "protected"], answer: 2 },
+                { q: "عند بناء هرمية الوراثة، أي من الأعضاء التالية لا يتم توريثه إطلاقاً إلى الصفوف المشتقة؟", options: ["الطرائق العامة public methods", "الخصائص التلقائية", "البناة Constructors"], answer: 2 },
+                { q: "ما هي الكلمة الواجب وضعها في توقيع طريقة الصف الأساسي (الأب) للإشارة إلى أنه يُسمح بتجاوزها Overriding؟", options: ["virtual", "override", "new"], answer: 0 },
+                { q: "أي من المحددات التالية يمنع كلياً استخدام الكلمة `virtual` معه في نفس التوقيع البرمجي؟", options: ["public", "protected", "static أو private أو abstract"], answer: 2 },
+                { q: "ما هي طبيعة الوراثة في لغة C#؟", options: ["وراثة أحادية (لا يمكن لصف مشتق أن يكون له أكثر من صف أساس مباشر واحد)", "وراثة متعددة كاملة تسمح بوراثة عدة صفوف مباشرة", "وراثة تمنع التعامل مع هرمية العمق"], answer: 0 },
+                { q: "ما هو نمط تعدد الأشكال الذي يتم فيه الربط بين اسم الطريقة والتنجيز الخاص بها خلال مرحلة الترجمة (Compile time)؟", options: ["تعدد الأشكال الساكن (مثل التحميل الزائد)", "تعدد الأشكال الديناميكي (مثل التجاوز)", "إخفاء الطرق بالكلمة new"], answer: 0 },
+                { q: "متى نستخدم الكلمة المفتاحية `new` في توقيع العضو (الحقل أو الطريقة) داخل الصف المشتق؟", options: ["لتعديل سلوك طريقة موروثة وعمل override لها", "للدلالة على عملية (إخفاء العضو) الموروث الذي له نفس الاسم والتوقيع في الأب", "لجعل الطريقة غير ساكنة"], answer: 1 },
+                { q: "ماذا يحدث برمجياً إذا تم استخدام الكلمة المفتاحية `new` مع عضو جديد غير موروث أساساً من الأب؟", options: ["يتوقف البرنامج عن العمل فورا", "تصدر رسالة تحذير من المترجم", "يتم إنشاء هادم تلقائي للصف"], answer: 1 },
+                { q: "هل يسمح برمجياً بجمع ومزج الكلمتين `new` و `override` معاً في توقيع طريقة واحدة؟", options: ["نعم، بشرط أن تكون الطريقة ساكنة", "لا، لأن دور كل منهما يعارض الآخر كلياً", "نعم، في الصفوف الجزئية فقط"], answer: 1 },
+                { q: "ما هو الصف المحكم (Sealed Class) المعرف بالكلمة المفتاحية `sealed`؟", options: ["صف لا يمكن الوراثة منه (لا يكون صفاً أساساً)، ولا يمكن أن يكون مجرداً، ولكنه يستطيع وراثة صفوف أخرى", "صف يمنع استخدام البناة بداخله", "صف تخزن كافة بياناته في الـ Stack حتماً"], answer: 0 },
+                { q: "أي من الكلمات التالية لا يُسمح باستخدامها إطلاقاً في توقيع طريقة معلنة داخل الواجهة (Interface)؟", options: ["public", "static أو virtual أو abstract أو sealed", "اسم الطريقة"], answer: 1 },
+                { q: "ما هي الحالة الافتراضية لمحددات الوصول لجميع مكونات الواجهة (Interface)؟", options: ["تعتبر جميعها public ضمنياً", "تعتبر جميعها private افتراضياً", "تكون protected لحماية الوراثة"], answer: 0 },
+                { q: "في هندسة الواجهات، ما هي أنواع الحقول التي يُسمح للواجهة أن تضمها؟", options: ["تضم حقولاً منتسخة (غير ساكنة)", "يمكنها تضمين حقول ساكنة static، ولا يمكنها احتواء حقول منتسخة", "يمنع تضمين أي نوع من الحقول مطلقاً"], answer: 1 },
+                { q: "عندما يرث صف ما من واجهتين متطابقتين تماماً ولهما نفس التوقيع، فما هو التنجيز الصريح (Explicit Implementation)؟", options: ["دمج الطريقتين في طريقة واحدة عامة", "تنجيز الطريقتين بشكل منفصل، وفي هذه الحالة لا يمكن استخدام غرض من هذا الصف مباشرة للوصول لهما", "تأجيل التنجيز بجعل الصف مجرداً"], answer: 1 },
+                { q: "إذا احتوت كتلة `try` على عدة أخطاء برمجية متتالية، فكيف يتصرف البرنامج؟", options: ["يتوقف البرنامج عند أول خطأ يحدث ولا تتم متابعة باقي تعليمات كتلة try", "يتم معالجة كافة الأخطاء معاً في نفس الوقت", "يتجاهل البرنامج الخطأ الأول وينتقل للثاني"], options: 0 },
+                { q: "ما هو الاختلاف الجوهري بين البنية (Struct) والصف (Class) من حيث حجز الذاكرة والهيكل؟", options: ["البنية نمط مرجع وتسمح بالوراثة الكاملة", "البنية نمط قيمة (Value type)، لا يمكن أن تحتوي على أي هادم، ولا ترث من بنى أخرى ولا تسمح بوراثتها", "الصف لا يسمح باحتواء طرائق ساكنة عكس البنية"], answer: 1 },
+                { q: "ما هو مفهوم عملية الصندقة (Boxing) في بيئة دوت نت؟", options: ["تدمير الكائنات التي لا مرجع لها في الذاكرة", "إسناد قيمة بسيطة (نمط قيمة) إلى متغير من النمط object لتغليفها ضمن غرض", "تحويل الواجهة الصريحة لواجهة ضمنية"], answer: 1 },
+            ],
+            "IWB201": [
+                { q: "ما هو البروتوكول الأساسي المسؤول عن تداول وتبادل وثائق النصوص الفائقة عبر شبكة الويب؟", options: ["ftp", "telnet", "http"], answer: 2 },
+                { q: "أي من العبارات التالية يُعد صحيحاً حول الاختلاف بين لغتي HTML و XHTML؟", options: ["تتميز XHTML بقواعد كتابة صارمة وغير مسموح بالاختزال فيها", "تسمح XHTML بالاختزال بشكل أوسع من HTML", "الخاصية xmlns في لغة XHTML غير إجبارية"], answer: 0 },
+                { q: "أي من المؤثرات (Tags) التالية يُستخدم في XHTML لكسر السطر الحالي دون حشر سطر فارغ جديد؟", options: ["<p>", "</br>", "</hr>"], answer: 1 },
+                { q: "ما هو التوصيف اللفظي الصحيح للمحرف الخاص الممثل برمز الأند البرمجي `&amp;`؟", options: ["<", "\"", "&"], answer: 2 },
+                { q: "أي من صيغ ملفات الصور التالية تدعم عمقاً لونياً يصل لـ 24 بت لكل بكسل، ولكنها لا تدعم الشفافية؟", options: ["الملفات GIF", "الملفات JPEG", "الملفات PNG"], answer: 1 },
+                { q: "عند إرسال بيانات النموذج باستخدام الطريقة `method=\"get\"`، كيف يتم تمرير البيانات للمخدم؟", options: ["ترسل البيانات عبر أغراض خاصة بالمخدم بشكل منفصل", "توضع البيانات تلقائياً داخل الحقل المخفي ViewState", "ترسل البيانات في سلسلة محرفية تضاف للمحدد URL"], answer: 2 },
+                { q: "ما هي الخاصية (Property) الواجب تفعيلها برمجياً لجعل خيار معين محدد افتراضياً داخل القائمة <select>؟", options: ["selected=\"selected\"", "autofocus", "required"], answer: 0 },
+                { q: "أي من واصفات عنصر الفيديو <video> الجديدة في HTML5 تجعل المقطع يعمل باستمرار بشكل حلقة متواصلة؟", options: ["autoplay", "controls", "loop"], answer: 2 },
+                { q: "ما هي الوظيفة البرمجية للواصفة `placeholder` المضافة لعناصر الإدخال في النماذج؟", options: ["تجعل قيمة العنصر واجبة الإدخال ولا يمكن إرسال النموذج بدونها", "تُظهر محتوى باهتاً يختفي تلقائياً بمجرد بدء المستخدم بالكتابة", "تضع التركيز الفوري على العنصر عند تحميل الصفحة"], answer: 1 },
+                { q: "في هندسة الأساليب المتتالية CSS، أي من المستويات التالية يمتلك الأولوية الأقرب أو الأدنى في التطبيق؟", options: ["الأسلوب الخارجي عبر ملف .css", "اسلوب الوثيقة في الرأس <style>", "الأسلوب الفوري inline في المؤثر نفسه"], answer: 2 },
+                { q: "بالاعتماد على كود التحديد السياقي التالي:\n`body b i { font-size: 30pt; }`\nعلى أي المحارف سيُطبق هذا التنسيق؟", options: ["على جميع محارف الوثيقة بالكامل", "على مؤثر الخط المائل i الواقع ضمن خط غامق b ضمن جسم الصفحة body", "على مؤثر الخط الغامق b فقط"], answer: 1 },
+                { q: "ما هي الطريقة البرمجية المستخدمة في CSS لتحديد القيمة اللونية بناءً على خلط الألوان الأساسية الثلاثة؟", options: ["rgb(255, 255, 255)", "#FFFFFF", "الاسم الصريح مثل white"], answer: 0 },
+                { q: "في نموذج الصندوق (Box Model) الخاص بالتنسيق، ماذا تسمى المسافة الفاصلة بين حدود العنصر ومحتواه الداخلي؟", options: ["Margin", "Padding", "Content"], answer: 1 },
+                { q: "ما هو الكائن المشتق من جهة الزبون (Client side) في جاوا سكريبت والمسؤول عن التحكم بمتصفح الويب؟", options: ["Core", "Server side object", "BOM / Client side browser objects"], answer: 2 },
+                { q: "في جاوا سكريبت، كيف يتم التعامل مع المتغير من النمط Null عند معاملته برمجياً كرقم أو كمتغير منطقي؟", options: ["يعامل كـ NaN كرقم، وكـ true كمتغير منطقي", "يعامل كـ 0 كرقم، وكـ false كمتغير منطقي", "يعامل كـ undefined في الحالتين"], answer: 1 },
+                { q: "ما هي الدالة المستخدمة برمجياً لتحويل السلسلة النصية بشكل صريح إلى رقم عشري (Float)؟", options: ["parseInt", "parseFloat", "toString"], answer: 1 },
+                { q: "بالاعتماد على كود التعبير المنتظم التالي:\n`/[abc^]/`\nما هي السلسلة المحرفية التي يطابقها هذا النموذج؟", options: ["أي سطر يبدأ بالأحرف a أو b أو c", "أي سطر ينتهي بالأحرف الثلاثة معاً", "أية محارف عدا الأحرف abc"], answer: 2 },
+                { q: "في التعبيرات المنتظمة، ما هو المحرف المسؤول عن تحديد مطابقة (تكرار واحد أو أكثر) للمحرف السابق؟", options: ["المحرف (+)", "المحرف (*)", "المحرف (?)"], answer: 0 },
+                { q: "ما هي الصيغة البرمجية المعتمدة في JQuery للتأكد من جهوزية وثيقة الـ DOM قبل تنفيذ الأكواد التفاعلية؟", options: ["$(document).ready(function() { ... });", "$.ajax(function() { ... });", "$('p').ready();"], answer: 0 },
+                { q: "بالاعتماد على محددات JQuery، ماذا يطابق السطر البرمجي التالي:\n`$(\"li:even\")`؟", options: ["تحديد جميع العناصر في قائمة li ذات الفهرس الفردي", "تحديد العناصر الظاهرة فقط في القائمة li", "تحديد جميع العناصر ذات الفهرس الزوجي في قائمة li"], answer: 2 },
+                { q: "أي من طرائق JQuery التالية تُستخدم لحذف صف تنسيقي (Class) معين من كل العناصر المحددة بالصفحة؟", options: ["hasClass()", "removeClass()", "toggleClass()"], answer: 1 },
+                { q: "ما هي وظيفة الطريقة `val(val)` عند استخدامها مع عناصر النموذج من النمط input؟", options: ["إعادة محتوى الـ html الداخلي للعنصر", "إسناد قيمة معينة لواصفة القيمة (Value) لجميع العناصر المحددة", "إعادة نص جميع العناصر المحددة بدون وسوم"], answer: 1 },
+                { q: "لتحويل عنصر XHTML عادي إلى عنصر تحكم مخدم (Server Control) يمكن الوصول إليه وتغييره برمجياً، نضيف:", options: ["runat=\"server\"", "EnableViewState=\"False\"", "IsPostBack=\"true\""], answer: 0 },
+                { q: "ما هو الاسم البرمي للعنصر المخفي الذي تستخدمه بيئة ASP.NET تلقائياً لتخزين حالة عناصر التحكم بين الطلبات المتتالية؟", options: ["Initial Request", "ViewState", "Global.asax"], answer: 1 },
+                { q: "في دورة حياة صفحة ASP، ما هو الحدث الذي يُرفع بعد إسناد حالة المنتسخ من بيانات النموذج والـ ViewState مباشرة؟", options: ["الحدث Init", "الحدث Load", "الحدث PreRender"], answer: 1 },
+                { q: "في ملف أحداث التطبيق (Global.asax)، أي الإجرائيات التالية يتم تنفيذها تلقائياً عند دخول مستخدم جديد للموقع؟", options: ["Application_Start()", "Session_Start()", "Application_BeginRequest()"], answer: 1 },
+                { q: "ما هي خاصية الربط (Property) التي تُستخدم لتحديد حقل أو عمود مصدر البيانات الذي سيتم إسناده لقيمة (Value) العنصر؟", options: ["DataTextField", "DataValueField", "DataMember"], answer: 1 },
+                { q: "عند التعامل مع قواعد بيانات SQL Server في الكود الخلفي، ما هي طريقة كائن الـ Command المناسبة لتنفيذ استعلام Insert أو Update دون إعادة صفوف؟", options: ["ExecuteReader", "ExecuteScalar", "ExecuteNonQuery"], answer: 2 },
+                { q: "أي من عناصر التحكم المعروضة يسمح بعرض البيانات وتعديلها وحذفها بشكل جدولي، ولكنه لا يمكنه إضافة تسجيلة جديدة؟", options: ["GridView", "FormView", "DetailsView"], answer: 0 },
+                { q: "ما هي متغيرات الحالة (State) المشتركة بين جميع الصفحات ويمكن لجميع المستخدمين الوصول إليها، وتتطلب حجزاً برمجياً عبر Lock عند تعديلها؟", options: ["متغيرات الجلسة Session Variables", "متحولات التطبيق Application Variables", "متحولات الكاش Cache Variables"], answer: 1 }
+            ],
+
+            "IIS202": [
+                { q: "أي من مجموعات تعليمات SQL التالية تُصنف كـ (لغة التحكم بالبيانات DCL) وتُستخدم لضبط الصلاحيات؟", options: ["grant , revoke", "commit , rollback", "create , drop"], answer: 0 },
+                { q: "إلى أي تصنيف برمي تنتمي التعليمات (commit, rollback, savepoint) المسؤولة عن التحكم بالمناقلات؟", options: ["DML", "DDL", "TCL"], answer: 2 },
+                { q: "عند استخدام تعليمات لغة معالجة البيانات DML، أي الأوامر يُستخدم لإجراء التعديلات على سجلات الجدول؟", options: ["alter", "update", "set"], answer: 1 },
+                { q: "ما هي ميزة الكلمة المفتاحية `distinct` عند إضافتها في تعليمة الانتقاء والاستعلام `select`؟", options: ["استعادة جميع السجلات مع تأكيد التكرار", "تغيير أسماء الحقول لأسماء بديلة مستعارة", "استعادة جميع السجلات مع إلغاء التكرار تماماً"], answer: 2 },
+                { q: "ما هي اللاحقة الافتراضية لملف قاعدة البيانات الأساسي (Primary) في MS SQL Server والذي يحتوي على البيانات الخام والبيانات السامية (Metadata)؟", options: [".ndf", ".ldf", ".mdf"], answer: 2 },
+                { q: "ما هو الدور البرمجي الفعلي لملفات المناقلات ذات اللاحقة (.ldf)؟", options: ["تخزين تسلسل العمليات برمجياً بشكل مؤقت ودوري", "حذف بنية الجداول منطقياً", "تعريف أسماء الفهارس المستقلة"], answer: 0 },
+                { q: "إذا كان نمو ملف قاعدة البيانات نسبياً بمعدل (10%)، فكيف يتم حساب الحجم الجديد عند السحب؟", options: ["الحجم الجديد = الحجم الحالي + معدل النمو الثابت", "الحجم الجديد = الحجم الحالي * (1 + معدل النمو)", "الحجم الجديد = الحجم البدائي ثابت دائماً"], answer: 1 },
+                { q: "ما هو الرمز البرمجي القياسي الذي يجب أن يبدأ به اسم الجدول المؤقت المحلي (Local Temporary Table)؟", options: ["الرمز (#)", "الرمز (##)", "الرمز ($)"], answer: 0 },
+                { q: "أي من الأغراض البرمجية التالية يُعتبر مجرد تعليمة select محفوظة تساعد على منع الوصول المباشر للجداول وحماية أسماء الحقول؟", options: ["الفهارس indexes", "المناظير views", "الإجرائيات المخزنة"], answer: 1 },
+                { q: "ما هو الفرق البرمجي الأساسي بين الفهرس البسيط والفهرس الفريد (Unique Index)؟", options: ["الفهرس البسيط أسرع في التعديل", "الفهرس الفريد لا يسمح بتكرار القيم في العمود", "الفهرس البسيط يتطلب حذف البنية"], answer: 1 },
+                { q: "أي من قيود البيانات يمنع تكرار القيم في مجموعة الأعمدة المكونة له، ويمنع تماماً إدخال القيمة Null؟", options: ["قيد المفتاح الفريد Unique", "قيد التحقق check", "قيد المفتاح الأولي primary key"], answer: 2 },
+                { q: "ماذا يترتب برمجياً على تفعيل الخاصية `On delete cascade` عند بناء قيد المفتاح الثانوي؟", options: ["تعديل بيانات الجدول تلقائياً", "حذف السجل الأب يؤدي لحذف جميع الموظفين أو السجلات التابعة له تلقائياً", "منع الحذف نهائياً في الحالتين"], answer: 1 },
+                { q: "ما هو الفرق البرمجي بين توابع النظام التجميعية (Aggregate) والتوابع الدرجية (Scalar)؟", options: ["التوابع التجميعية تعالج مجموعة قيم لولادة ناتج وحيد، بينما السلمية لها دخل وحيد وخرج وحيد", "التوابع السلمية تعالج مجموعة حقول لتعيد جدولاً كاملاً", "لا يوجد فرق بينهما في الخرج"], answer: 0 },
+                { q: "بالاعتماد على التابع الرياضي `ceiling`، ما هو ناتج معالجة أي قيمة عددية؟", options: ["يعيد العدد الصحيح الأصغر", "يعيد العدد الصحيح الأكبر", "يعيد القيمة المطلقة بدون إشارة"], answer: 1 },
+                { q: "بالنظر للتعليمة البرمجية التالية للتقريب:\n`SELECT ROUND(123.455, 2)`\nعلى أي جزء يتم التقريب برمجياً طالما أن قيمة الطول موجبة؟", options: ["يتم التقريب في الجزء العشري", "يتم التقريب في الجزء الحقيقي الصحيح", "يتم قص الأعداد للأدنى"], answer: 0 },
+                { q: "ما هو الفرق البرمجي في حساب عدد المحارف وطول السلسلة بين التابعين `LEN` و `DATALENGTH`؟", options: ["LEN يحسب الفراغات في النهاية فقط", "LEN يعيد طول السلسلة بدون الفراغات في نهايتها، بينما DATALENGTH يعيد الطول كاملاً مع كل الفراغات", "DATALENGTH يولد خطأ إذا احتوت السلسلة على Tabs"], answer: 1 },
+                { q: "أي من توابع الوقت والتاريخ في T-SQL يُعتبر تابعاً (غير محدد) لأنه يعيد مخرجاً مختلفاً في كل مرة يتم استدعاؤه فيها؟", options: ["DATEADD", "DATEPART", "GETDATE"], answer: 2 },
+                { q: "عند إجراء الربط البسيط أو الجداء الديكارتي (CROSS JOIN)، فإن عدد السجلات الإجمالي الناتج يساوي برمجياً:", options: ["مجموع سجلات الجدول الأول والثاني", "عدد سجلات الجدول الأول مضروباً في عدد سجلات الجدول الثاني", "عدد السجلات المشتركة فقط"], answer: 1 },
+                { q: "ما هو نمط الربط الذي يعطي نفس نتيجة الربط بالتساوي (Equi join) ولكن باستبدال الكلمة المفتاحية where بالكلمة on؟", options: ["Inner join", "Left outer join", "Full outer join"], answer: 0 },
+                { q: "عند استخدام `LEFT OUTER JOIN` برمجياً بين الجدولين 1 و 2، فما هي طبيعة السجلات المعادة؟", options: ["سجلات الجدول الثاني بالكامل وسجلات الجدول الأول المشتركة فقط", "السجلات المشتركة والمطابقة فقط من الجدولين", "جميع سجلات الجدول الأول بالكامل، والسجلات المطابقة فقط من الجدول الثاني مع وضع Null للفراغات"], answer: 2 },
+                { q: "ما هو المفهوم البرمجي لعملية الربط الذاتي (Self join)؟", options: ["ربط قاعدة البيانات الأساسية بالملف الثانوي", "ربط الجدول بنفسه برمجياً عبر inner join أو outer join", "دمج عمودين في عمود واحد دون حذف التكرار"], answer: 1 },
+                { q: "حسب القواعد النظامية، ما هو الحد الأقصى المسموح به لتداخل الاستعلامات الفرعية (Subqueries) برمجياً؟", options: ["حتى 5 مستويات فقط", "حتى 32 مستوى", "غير محدود ومفتوح دائماً"], answer: 1 },
+                { q: "عند استخدام الكلمة المفتاحية `ALL` مع عمليات المقارنة في الاستعلام الفرعي، فإنها تُشير إلى:", options: ["التحقق من كون جميع القيم المعادة تحقق الشرط في الاستعلام الأساسي", "التحقق من كون قيمة واحدة على الأقل تحقق الشرط", "استعادة السجلات غير المطابقة وعكسها تماماً"], answer: 0 },
+                { q: "ما هي وظيفة الأمر البرمجي `EXISTS` عند دمجه في عبارات الاستعلام الفرعي؟", options: ["حساب الفروقات العددية وحذف التكرار", "التحقق من إعادة الاستعلام الفرعي لأي سجل، حيث يعطي TRUE في حال وجود سجلات", "تحويل تعليمة الانتقاء إلى تعليمة DDL"], answer: 1 },
+                { q: "في حلقة التكرار `WHILE`، ما هو الأمر البرمجي الذي يؤدي لتجاهل التعليمات اللاحقة والعودة فوراً لبداية الحلقة مجدداً؟", options: ["BREAK", "CONTINUE", "GOTO"], answer: 1 },
+                { q: "لإيقاف تنفيذ التعليمات البرمجية اللاحقة لحين بحلول وقت محدد، نستخدم الأمر:", options: ["WAITFOR TIME", "WAITFOR DELAY", "WAITFOR BREAK"], answer: 0 },
+                { q: "ما هي الفائدة الأمنية والتنفيذية الأساسية لتخزين البرمجيات كإجرائيات مخزنة على المخدم بدلاً من التخزين المحلي؟", options: ["Modular Programming وتقليل ضغط الشبكة Reduce Network Traffics وتنفيذ آليات الحماية", "حذف ملفات الـ metadata تلقائياً", "تحويل كافة التوابع التجميعية إلى توابع درجية سلمية"], answer: 0 },
+                { q: "كم يبلغ الحد البرمجي الأقصى لعدد الوسطاء (Parameters) المسموح بتمريرها للإجرائية المخزنة؟", options: ["1024 وسيط", "2100 وسيط", "5000 وسيط"], answer: 1 },
+                { q: "لتشفير محتوى الإجرائية المخزنة برمجياً لحمايتها ومنع أي مستخدم من رؤية أكوادها، نلحقها بالتعليمة:", options: ["WITH ENCRYPTION", "WITH RECOMPILE", "ALTER PROCEDURE"], answer: 0 },
+                { q: "ما هو وجه الاختلاف الأساسي بين التوابع (Functions) والإجرائيات المخزنة (Procedures) حسب شروط بيئة قواعد البيانات؟", options: ["الإجرائيات تعيد قيمة واحدة دائماً والتوابع تعيد مصفوفات فقط", "التابع يعيد قيمة وحيدة بشكل دائم، ويمكن استخدامه ضمن عبارات select / where / having، ولا يقبل try-catch حكماً", "لا يمكن استدعاء تابع آخر من داخل التابع"], answer: 1 },
+                { q: "ما هي القوادح الاستبدالية برمجياً (Instead of triggers) ومتى يتم اللجوء إليها؟", options: ["تنفذ بعد نجاح الفعل وتتحقق من القيود قبلها", "تنفذ عوضاً عن التغيير الصريح، وتفيد في دعم وتحديث المناظير (Views)", "تُحفز تلقائياً عند استخدام تعليمة Truncate table"], answer: 1 },
+                { q: "كم عدد قوادح الاستبدال (Instead of trigger) والقوادح اللاحقة (After trigger) المسموح بإضافتها للجدول الواحد؟", options: ["قادح استبدال واحد فقط، وعدة قوادح لاحقة", "قادح لاحق واحد فقط، وعدة قوادح استبدال", "قادح واحد من كل نوع فقط"], answer: 0 }
+            ],
+
+            "GBS101": [
+                { q: "أي من مكونات الحاسوب التالية يُعتبر من وحدات الإدخال والإخراج معاً؟", options: ["الماسح الضوئي", "شاشات اللمس والمودم", "جهاز الإسقاط"], answer: 1 },
+                { q: "ما هي الذاكرة التي تمتاز بأنها تفقد كافة محتوياتها بمجرد انقطاع التيار الكهربائي عن الحاسوب؟", options: ["ذاكرة ROM", "القرص الصلب Hard Disc", "ذاكرة الوصول العشوائي RAM"], answer: 2 },
+                { q: "أي من منافذ الإدخال والإخراج التالية يُعد الأسرع في عمليات إرسال البيانات واستقبالها وتخزينها؟", options: ["منفذ USB", "منفذ HDMI", "المنفذ المتسلسل القديم"], answer: 0 },
+                { q: "ما هو نوع الحواسيب الذي يمتلك مواصفات عالية جداً ويُستخدم في مجالات تتطلب معالجة بيانات كبيرة؟", options: ["الحاسوب المخدم", "حاسوب محطة العمل", "الحاسوب اللوحي"], answer: 1 },
+                { q: "ما هي الشبكة الجغرافية التي تُستخدم لربط الحواسيب داخل مساحة ممتدة مثل المدن والبلدات؟", options: ["شبكة إقليمية مناطقية MAN", "شبكة محلية LAN", "شبكة واسعة WAN"], answer: 0 },
+                { q: "أي من خطوط الاتصال السلكية يعتبر الأسرع ويتم فيه نقل البيانات على شكل ومضات ليزرية؟", options: ["الكبل المحوري", "الكبل المزدوج المجدول", "كبل الألياف البصرية"], answer: 2 },
+                { q: "ما هي الميزة الأساسية لشبكات (الند للند Peer-to-Peer) مقارنة بشبكات مخدم العميل؟", options: ["تتكون من آلاف الأجهزة المشتركة", "تمتلك فيها جميع الأجهزة حقوقاً متساوية وتكلفتها قليلة", "تعتمد على خادم رئيسي موحد للمعلومات"], answer: 1 },
+                { q: "ما هو النظام المسؤول عن مطابقة أسماء المواقع التي يدخلها المستخدم مع العناوين الرقمية التي تقابلها؟", options: ["نظام ADSL", "مخدم أسماء النطاق DNS", "شبكة الانترانت"], answer: 1 },
+                { q: "في نظام ويندوز 10، ماذا يُقصد بخيار التشغيل 'السبات'؟", options: ["وضع الحاسوب في حالة سكون مع الاحتفاظ بالجلسة عبر الفأرة", "تسجيل الخروج من جلسة العمل الحالية دون إطفاء الجهاز", "فصل التغذية عن الحاسوب مع الحفاظ على جلسة العمل واستعادتها بزر الطاقة"], answer: 2 },
+                { q: "لتحديد أيقونات غير متجاورة (متباعدة) على سطح المكتب، نضغط بالفأرة مع الاستمرار على مفتاح:", options: ["Shift", "Ctrl", "Alt"], answer: 1 },
+                { q: "أي من الاختصارات التالية يُستخدم لإغلاق نافذة تطبيق مفتوحة مباشرة من لوحة المفاتيح؟", options: ["Alt + F4", "Ctrl + Shift + Esc", "Ctrl + Enter"], answer: 0 },
+                { q: "ما هو الاختصار المخصص لإنشاء مجلد جديد (New Folder) في نظام تشغيل ويندوز 10؟", options: ["Ctrl + Shift + N", "Ctrl + N", "Shift + Delete"], answer: 0 },
+                { q: "إذا قمنا بتعيين خصائص مجلد ما لتكون 'للقراءة فقط'، فما هي النتيجة التلقائية المترتبة على ذلك؟", options: ["يتم حذف المجلد فوراً", "تصبح كافة الملفات داخل هذا المجلد للقراءة فقط", "لا يمكن نسخ المجلد إلى وسيط خارجي"], answer: 1 },
+                { q: "عند ترتيب الملفات والمجلدات بشكل 'تصاعدي' حسب الاسم داخل ويندوز، تظهر أولاً العناصر المسماة بـ:", options: ["اللغة العربية", "اللغة الإنكليزية", "الأرقام"], answer: 2 },
+                { q: "ما هو الاختصار البرمي المسؤول عن حذف الملف أو المجلد نهائياً دون مروره بسلة المحذوفات؟", options: ["Delete", "Shift + Delete", "Ctrl + X"], answer: 1 },
+                { q: "ما هي الحقة الافتراضية لحفظ المستندات عند استخدام برنامج Microsoft Word 2016؟", options: [".docx", ".dotx", ".rtf"], answer: 0 },
+                { q: "أي من طرق عرض المستند في Word لا تعرض التنسيقات المتقدمة مثل حدود الصفحة والصور والترويسات؟", options: ["تخطيط الويب", "مسودة", "مخطط تفصيلي"], answer: 1 },
+                { q: "لإضافة فاصل سطري والانتقال لبداية سطر جديد دون إنهاء السطر الحالي ودون البدء بفقرة جديدة، نضغط:", options: ["Enter", "Ctrl + Enter", "Shift + Enter"], answer: 2 },
+                { q: "عند رغبتك في إيقاف عمل أداة نسخ التنسيق (Format Painter) في برنامج Word، نضغط على مفتاح:", options: ["Esc", "Enter", "Space"], answer: 0 },
+                { q: "لإدراج جدول، مخطط، أو لقطة ذكية (Smart Art) داخل مستند الوورد، نتوجه إلى علامة التبويب:", options: ["Home", "Layout", "Insert"], answer: 2 },
+                { q: "ما هو الاسم البرمي الذي يُطلق على المستطيلات أو المربعات ذات الحدود المنقطة المعدة مسبقاً داخل الشريحة؟", options: ["العناصر النائبة (Placeholder)", "المصغرات (Thumbnails)", "السمات (Themes)"], answer: 0 },
+                { q: "ما هو الاختصار المستخدم لإدراج شريحة جديدة (New Slide) داخل برنامج PowerPoint؟", options: ["Ctrl + N", "Ctrl + M", "Alt + Enter"], answer: 1 },
+                { q: "في برنامج البوربوينت، ما هي طريقة العرض التي تستعرض جميع شرائح الملف معاً في شكل صور صغيرة؟", options: ["عادي", "مخطط تفصيلي", "فارز الشرائح"], answer: 2 },
+                { q: "أثناء تقديم العرض، أي من الأزرار التالية يُستخدم للانتقال الفوري إلى الشريحة السابقة؟", options: ["الحرف P أو سهم للأعلى", "الحرف N أو مفتاح المسافة", "مفتاح الدخول Enter"], answer: 0 },
+                { q: "للتفريق بين الصيغ الرياضية والبيانات العادية داخل خلايا Excel، يجب أن تبدأ كل صيغة بعلامة:", options: ["$", "=", "&"], answer: 1 },
+                { q: "أي من الأخطاء البرمجية التالية يظهر داخل الخلية عند محاولة القسمة على الرقم صفر في إكسيل؟", options: ["#NAME?", "#DIV/0!", "#VALUE!"], answer: 1 },
+                { q: "إذا ظهر لك الخطأ '#VALUE!' في صيغة حسابية داخل إكسيل، فما هو السبب البرمجي لذلك؟", options: ["كتابة اسم دالة أو خلية بشكل خاطئ", "حذف خلية كانت الصيغة تعتمد عليها", "تمرير قيمة غير مناسبة كجمع الأحرف عوضاً عن الأرقام"], answer: 2 },
+                { q: "لتحويل مرجع الخلية من مرجع نسبي إلى مرجع مطلق يمنع تغيره عند السحب والتعبئة، نضع الرمز البرمجي:", options: ["&", "$", "!"], answer: 1 },
+                { q: "بالاعتماد على كود الدالة التالية:\n`=ROUND(850.12805; 2)`\nما هي القيمة البرمجية التي ستظهر داخل الخلية؟", options: ["850.13", "850.12", "850"], answer: 0 },
+                { q: "إذا أردنا عد الخلايا غير الفارغة (التي تحتوي أرقام، نصوص، صيغ، وقيم خطأ)، نستخدم الدالة البرمجية:", options: ["COUNT", "COUNTA", "COUNTBLANK"], answer: 1 },
+                { q: "ما هو كود الدالة النصية المستخدم لتحويل الحرف الأول فقط من كل كلمة داخل النص إلى حرف كبير؟", options: ["UPPER", "LOWER", "PROPER"], answer: 2 },
+                { q: "أي من دوال البحث التالية تُستخدم للبحث عن قيمة في السطر الأول من جدول وإعادة قيمة موافقة من سطر آخر؟", options: ["VLOOKUP", "HLOOKUP", "LOOKUP"], answer: 1 },
+                { q: "ما هو الاختصار المستخدم برمجياً للانتقال فورا إلى الخلية الأولى (A1) داخل ورقة عمل Excel؟", options: ["Home", "Ctrl + Home", "Ctrl + End"], answer: 1 },
+                { q: "عند دمج خلايا غير فارغة في إكسيل، تظهر رسالة تحذيرية تفيد بأنه سيتم الاحتفاظ بمحتوى الخلية:", options: ["العلوية اليسارية فقط", "السفلية اليمينية فقط", "تجميع محتويات الخلايا معاً"], answer: 0 },
+                { q: "في حقول البريد الإلكتروني المتقدمة داخل Outlook، ماذا يرمز الحقل (Bcc)؟", options: ["عناوين الأشخاص الذين سيستلمون نسخة طبق الأصل مرئية", "عناوين الأشخاص الذين سيستلمون نسخة مخفية من الرسالة", "العنوان الرئيسي الموجه إليه الإيميل"], answer: 1 }
+            ],
+
+            "INT101": [
+                { q: "أي مما يلي هو عنوان صالح يمثل الصف A (Class A)؟", options: ["134.227.15.22", "212.227.105.112", "165.2112.152.278", "ولا عنوان من العناوين المذكورة"], answer: 3 },
+                { q: "إذا احتوى إطار الإيثرنت على رزمة طلب ARP، فإن عنوان الوجهة الفيزيائي (MAC) يكون FFFFFFFFFFFF؟", options: ["صح", "خطأ"], answer: 0 },
+                { q: "ما هو البروتوكول المسؤول بشكل مباشر عن التبليغ عن حالات فشل ونجاح الإرسال في الشبكة؟", options: ["ARP", "IP", "ICMP", "TCP"], answer: 2 },
+                { q: "أي من الأجهزة التالية يسمح لمجموعة من العقد بالعمل في آن معاً ضمن مقاطع شبكية مختلفة؟", options: ["المبدل (Switch)", "الموزع (Hub)", "المكرر (Repeater)", "المضخم (Amplifier)"], answer: 0 },
+                { q: "إذا حدث انقطاع في إحدى الوصلات التي تربط حاسباً ما إلى شبكة مشبكة (Mesh)، تستمر الشبكة بالعمل ولا يتأثر الحاسب الموصول لها؟", options: ["صح", "خطأ"], answer: 0 },
+                { q: "أي من الأجهزة التالية يسمح لحاسب في شبكة ما الاتصال بحاسب في شبكة أخرى مختلفة تماماً بالبنية أو البروتوكولات المعتمدة؟", options: ["موزع ذو إمكانيات ذكية", "بوابة العبور (Gateway)", "مبدل تقليدي", "مجمع بسيط"], answer: 1 },
+                { q: "ما هو قناع الشبكة (Subnet Mask) المقابل للبادئة التوجيهية التالية: 192.168.1.22/29؟", options: ["255.255.255.224", "255.255.255.240", "255.255.255.248", "255.255.255.192"], answer: 2 },
+                { q: "يحدد/تحدد ___ طريقة وإجراءات نقل المعطيات والقواعد المتبعة بين مضيفين عبر الشبكة؟", options: ["كتلة المعطيات", "البروتوكول (Protocol)", "وحدة معطيات البروتوكول", "اللغة المستخدمة"], answer: 1 },
+                { q: "ما الذي يحدث تلقائياً عند إرسال رسالة حجمها أكبر مما تسمح به شبكة تبديل الرزم؟", options: ["يتم رفضها نهائياً", "يتم تقسيمها (Fragmentation)", "الانتظار حتى خلو الشبكة بالكامل"], answer: 1 },
+                { q: "لا تستطيع الشبكة التي تعتمد بروتوكول ___ أن ترسل إن لم تستقبل وحدة معطيات خاصة اسمها العلامة (Token)؟", options: ["Token passing", "TDMA", "CDMA"], answer: 0 },
+                { q: "تتألف البنية ___ من مجموعة حواسب موصولة بكامل بمرور الإشارة بين سلسلة حواسب من حاسب إلى حاسب يليه مباشرة دون جهاز مركزي؟", options: ["النجمية", "الحلقية (Ring)", "الباص", "المختلطة"], answer: 1 },
+                { q: "أي من الأجهزة والعتاد الشبكي التالي لا يستطيع قراءة محتويات الإطار Frame؟", options: ["الموزع (Hub)", "الموجه (Router)", "المبدل (Switch)", "الجسر (Bridge)"], answer: 0 },
+                { q: "من أهم وظائف ومهام طبقة العرض (Presentation Layer) القيام بترميز المعطيات وفق قياسات معيارية مثل ASCII؟", options: ["صح", "خطأ"], answer: 0 },
+                { q: "إلى أي صف (Class) من صفوف العنونة ينتمي عنوان الإنترنت التالي: 69.111.234.100؟", options: ["Class A", "Class B", "Class C", "Class D"], answer: 0 },
+                { q: "ما هو العنوان الافتراضي الذي يجب أن يحمله الراوتر (الموجه) لتأمين اتصال أجهزة الشبكة المحلية بالإنترنت؟", options: ["Subnet mask", "Remote Gateway", "Default IP", "Default Gateway"], answer: 3 },
+                { q: "حسب معايير الطبقات، اختر الترتيب المتوافق لسرعة الأجهزة (بالاتجاه من الطبقة الأولى للثالثة):", options: ["Hub – Router – Switch – Bridge", "Hub – Switch – Bridge – Router", "Router – Switch – Bridge – Hub", "Switch – Router - Hub – Bridge"], answer: 1 },
+                { q: "تتميز كابلات الألياف الضوئية (Fiber-Optic) بأنها تنقل البيانات رقمياً على شكل نبضات ضوئية؟", options: ["صح", "خطأ"], answer: 0 },
+                { q: "يستخدم جهاز ___ من أجل الربط والتوجيه بين مكونات الشبكات المحلية والشبكات الواسعة؟", options: ["مبدل طبقة 2", "الموزع البسيط", "الجسر الفيزيائي", "الموجه (Router)"], answer: 3 },
+                { q: "يقوم بروتوكول ARP بتحويل ومعرفة العنوان المنطقي المقابل لعنوان فيزيائي (MAC Address) محدد؟", options: ["صح", "خطأ"], answer: 0 },
+                { q: "من الوظائف الأساسية لبروتوكول النقل TCP إرسال وتأمين سلسلة من البايتات المرتبة والموثوقة؟", options: ["صح", "خطأ"], answer: 0 },
+                { q: "شبكة عنوانها ينتهي بالبادئة 19/، كم عدد الشبكات والمضيفين الفرعيين المتاحين فيها؟", options: ["8 شبكات فرعية كل شبكة فيها 8190 مضيف", "7 شبكات فرعية مساوية لـ 2048 مضيف", "7 شبكات فرعية مساوية لـ 30 مضيف", "8 شبكات فرعية مساوية لـ 2048 مضيف"], answer: 0 },
+                { q: "يصل الحد الأقصى لطول المسافة الفيزيائية لكبل STP النحاسي المشبوك حتى:", options: ["100 متر", "50 متر", "50 قدم", "100 قدم"], answer: 0 },
+                { q: "كم يبلغ طول حجم ترويسة الرأس (Header) الافتراضية الثابتة في بروتوكول UDP؟", options: ["16 بايت", "20 بايت", "4 بايت", "8 بايت"], answer: 3 },
+                { q: "هل يمكن اختصار كتابة عنوان IPv6 المكون من 124:0:0:0:0:12:0:43 لتصبح بالطريقة التالية: 124::12:0:43؟", options: ["صح", "خطأ"], answer: 0 },
+                { q: "وفقاً لنموذج OSI، ما هي الطبقة العليا المسؤولة عن تأمين الاتصال وتسليم عمليتين (Process to Process)؟", options: ["وصل البيانات", "التطبيقات (Application Layer)", "الشبكة", "الفيزيائية"], answer: 1 },
+                { q: "سؤال تطبيقي: إذا كانت لدينا شبكة تضم 29 شبكة فرعية، فكم عدد البتات (Bits) التي نحتاجها لاستعارتها في القناع الشبكي؟", options: ["2 بت", "3 بت", "4 بت", "5 بت (لأن 2 أس 5 يعطي 32 وهي تغطي الـ 29)"], answer: 3 },
+                { q: "ماذا يطلق علمياً على وحدة البيانات (PDU) المستقرة داخل طبقة النقل (Transport Layer)؟", options: ["Segment (مقطع)", "Packet (رزمة)", "Frame (إطار)", "Message (رسالة)"], answer: 0 },
+                { q: "بكم يزيد عدد طبقات النموذج المعياري OSI عن طبقات نموذج TCP/IP القياسي؟", options: ["بمقدور طبقتين وهما (presentation + session)", "بمقدور طبقة واحدة فقط", "لا يزيد عنه في العدد"], answer: 0 },
+                { q: "أي من العناوين التالية يمثل عنوان البث العام (Broadcast Address) الافتراضي في الكلاس B؟", options: ["172.16.0.0", "255.0.0.0", "172.255.255.255"], answer: 2 },
+                { q: "إذا كان الرقم التسلسلي في إرسال عبر بروتوكول TCP هو 70 وعدد البايتات المرسلة 100، فما هو رقم التأكيد التالي المتوقع؟", options: ["100", "71", "72", "80"], answer: 1 },
+                { q: "ما هو نمط النقل في الألياف الضوئية الذي يتميز بصغر شديد لنصف قطر الأنبوب الزجاجي الداخلي؟", options: ["Single mode (أحادي النمط)", "Multi mode (متعدد النمط)", "Guided index mode"], answer: 0 },
+                { q: "أي من العناوين التالية يعتبر عنواناً عاماً (وليس عنواناً خاصاً Private IP)؟", options: ["10.23.211.18", "192.32.211.18", "172.32.221.18", "16.23.211.18"], answer: 3 },
+                { q: "ما هو العنوان الأخير (عنوان البث) في الشبكة الجزئية الثالثة لكتلة العناوين التالية: 192.168.20.0/29؟", options: ["192.168.20.20", "192.168.20.23", "192.168.20.15", "192.168.20.7"], answer: 1 }
+            ],
+
+            "GDE101": [
+                { q: "ماذا يُقصد بمفهوم (عرض النبضة Pulse Width) في قطار النبضات الدوري؟", options: ["الزمن الكلي للدورة بالكامل", "الجزء الموجب من النبضة tw", "معدل تكرار الإشارة الدورية f"], answer: 1 },
+                { q: "ما هي العلاقة الرياضية التي تربط التردد (f) بالدور الزمني (T)؟", options: ["f = 1 / T", "f = T * 100", "f = t_w / T"], answer: 0 },
+                { q: "ما هو زمن الصعود (tr) في النبضات التماثلية؟", options: ["الزمن اللازم للانتقال من 10% إلى 90% من المطال", "الزمن اللازم للانتقال من 90% إلى 10% من المطال", "الفاصل الزمني لنقطتي تقاطع خط 50%"], answer: 0 },
+                { q: "إذا كان زمن نقل بت واحد يساوي 1ms، فما هو الزمن الكلي لنقل 8 بت تفرعياً (Parallel)؟", options: ["8ms", "1ms", "0.1ms"], answer: 1 },
+                { q: "أي من عائلات الدارات المتكاملة (ICs) تعتمد برمجياً وتصنيعياً على ترانزستورات (معدن - أوكسيد - نصف ناقل)؟", options: ["TTL", "BiCMOS", "CMOS"], answer: 2 },
+                { q: "تُصنف الدارات المتكاملة التي تحتوي على بوابات مكافئة يتراوح عددها بين 10 إلى 100 بوابة بأنها:", options: ["منخفضة التكامل SSI", "متوسطة التكامل MSI", "عالية التكامل LSI"], answer: 1 },
+                { q: "ما هو الوزن العشري المقابل للمرتبة الأولى بعد الفاصلة مباشرة (2^-1) في نظام العد الثنائي؟", options: ["0.1", "0.25", "0.5"], answer: 2 },
+                { q: "عند تحويل العدد الصحيح الثنائي (1101101) إلى النظام العشري، تكون النتيجة:", options: ["109", "58", "135"], answer: 0 },
+                { q: "عند تحويل العدد العشري الصحيح (58) إلى النظام الثنائي، فإن النتيجة الصحيحة هي:", options: ["100101", "111010", "110111"], answer: 1 },
+                { q: "في التحويل من النظام العشري الكسري إلى الثنائي، نستخدم طريقة:", options: ["الضرب المتتالي بالعدد 2", "القسمة المتتالية على العدد 2", "أخذ المتمم الثنائي مباشرة"], answer: 0 },
+                { q: "ما هو ناتج عملية الجمع الثنائية التالية:\n`1001 + 1001`؟", options: ["10010", "11110", "10001"], answer: 0 },
+                { q: "ما هو ناتج عملية الطرح الثنائية التالية:\n`1001 - 0111`؟", options: ["0101", "0010", "1100"], answer: 1 },
+                { q: "ما هو ناتج عملية الضرب الثنائية التالية:\n`1111 × 1001`؟", options: ["10000111", "11001101", "10101010"], answer: 0 },
+                { q: "عند تنفيذ عملية القسمة الثنائية `1001 ÷ 10`، ما هو ناتج القسمة (𝚷) والباقي (Reminder)؟", options: ["الناتج 10 والباقي 1", "الناتج 100 والباقي 1", "الناتج 11 والباقي 0"], answer: 1 },
+                { q: "كيف يتم الحصول برمجياً على المتمم الأحادي (1's complement) لأي عدد ثنائي؟", options: ["بإضافة الرقم 1 إلى جهة اليمين", "بعكس جميع الأصفار إلى واحدات والواحدات إلى أصفار", "بتثبيت أول واحد وعكس الباقي"], answer: 1 },
+                { q: "ما هي إحدى طرق إيجاد المتمم الثنائي (2's complement) للعدد؟", options: ["تثبيت أول واحد على اليمين وعكس باقي الخانات", "عكس الخانات كلها دون تثبيت", "إضافة 0110 إلى جهة اليسار"], answer: 0 },
+                { q: "ما هو تمثيل العدد السلبي (-5) باستخدام المتمم الثنائي ضمن نظام 4 بت؟", options: ["1010", "1011", "0101"], answer: 1 },
+                { q: "متى يحدث خطأ الطفح (Overflow) الذي يعطي نتيجة خاطئة في الإشارة برمجياً؟", options: ["عند جمع عددين مختلفي الإشارة والناتج صفر", "عند جمع عددين موجبين والناتج سالب، أو عددين سالبين والناتج موجب", "عند إهمال المنقول أو الحامل النهائي في الضرب"], answer: 1 },
+                { q: "عند إجراء عملية الطرح الجبري باستخدام المتمم الثنائي، نقوم بأخذ متمم العدد المطروح ثم نجمعه مع المطروح منه و:", options: ["نحتفظ بالحامل النهائي دائماً", "نضيف 1 إلى الناتج النهائي", "نهمل الحامل (المنقول) النهائي"], answer: 2 },
+                { q: "ما هي العملية الحسابية الوحيدة التي لا يتم فيها إهمال القيم أو الخانات الفائضة على اليسار؟", options: ["الجمع", "الضرب", "القسمة"], answer: 1 },
+                { q: "ما هو تمثيل العدد العشري (35) بنظام العشري المرمز ثنائياً BCD؟", options: ["00110101", "10011000", "000101110000"], answer: 0 },
+                { q: "عند جمع أعداد بنظام BCD، إذا كان ناتج الجمع أكبر من 9 (>9)، فما هو معامل التصحيح البرمجي الواجب إضافته؟", options: ["إضافة (0001)", "إضافة (0110) وهو الرقم 6", "إضافة (1001)"], answer: 1 },
+                { q: "ما هي الخاصية المميزة لترميز غري (Gray code)؟", options: ["يعتمد على أوزان الخانات الحسابية", "ترميز ليس حسابياً ولا يُستخدم في العمليات الحسابية بل في لغة الآلة", "يمثل الرموز على 32 بت دائماً"], answer: 1 },
+                { q: "عند التحويل من الترميز الثنائي إلى ترميز غري، فإن الخانة الأولى (البت الأيمن أو الأيسر) تبقى كما هي؟", options: ["تبقى خانة أقصى اليمين كما هي", "البت الأول على اليسار (الأكثر وزناً MSB) يبقى نفسه", "تُعكس جميع الخانات تلقائياً"], answer: 1 },
+                { q: "كم عدد البتات (Bits) المستخدمة لتمثيل الرموز في ترميز أسكي القياسي (ASCII Code)؟", options: ["6 بت", "7 بت", "8 بت"], answer: 1 },
+                { q: "ما هو الترميز الرقمي الموحد الذي يهدف لتمثيل كل الرموز بكل لغات العالم ويُبنى على 32 بت؟", options: ["UNICODE", "Extended ASCII", "Gray code"], answer: 0 },
+                { q: "في طريقة كشف الأخطاء باستخدام بت التماثل الزوجي (Even Parity)، يتم إضافة بت بحيث يصبح:", options: ["إجمالي عدد الواحدات في الكود فردياً", "إجمالي عدد الواحدات في الكود زوجياً", "إجمالي عدد الأصفار مساوياً للواحدات"], answer: 1 },
+                { q: "حسب القواعد البوليانية الأساسية، ما هي القيمة البرمجية المقابلة للتعبير التالي:\n`A + 1`؟", options: ["A", "0", "1"], answer: 2 },
+                { q: "حسب القواعد البوليانية الأساسية، ما هي القيمة المقابلة للتعبير التالي:\n`A · Ā`؟", options: ["A", "0", "1"], answer: 1 },
+                { q: "وفقاً لنظرية دمورغان (DeMorgan)، فإن متمم مجموع متحولين `‾‾‾‾‾‾‾\nA + B` يساوي برمجياً:", options: ["Ā · B̄", "Ā + B̄", "A · B"], answer: 0 },
+                { q: "كيف يتم ترتيب الخانات وتصنيفها برمجياً داخل جدول ومخطط كارنو (Karnaugh Map)؟", options: ["بالترتيب الثنائي القياسي", "بترميز غري (Gray Code)", "حسب أوزان النظام العشري"], answer: 1 },
+                { q: "عند تشكيل مجموعات من الواحدات المتجاورة في مخطط كارنو، يجب أن تتكون المجموعة من خلايا عددها:", options: ["أي عدد فردي أو زوجي", "مضاعفات العدد 3 فقط", "1، أو 2، أو 4، أو 8، أو 16 خلية"], answer: 2 },
+                { q: "ما هي البوابة المنطقية التي يكون تابعها المبرمج هو `X = Ā · B̄`؟", options: ["بوابة NAND", "بوابة NOR", "بوابة XOR"], answer: 1 },
+                { q: "ما هو التابع المنطقي المميز لبوابة التكافؤ المنطقي (XOR Gate)؟", options: ["x = A·B + Ā·B̄", "x = A·B̄ + Ā·B", "x = A + B"], answer: 1 },
+                { q: "ما الذي يميز دارة الجامع النصفي (Half Adder) عن دارة الجامع الكلي؟", options: ["تمتلك 3 مخارج", "لا تأخذ المحمول (Carry in) كدخل لها ولها مدخلان فقط", "تستخدم طرحاً متكرراً دائماً"], answer: 1 },
+                { q: "في دارة المرمز (Encoder)، إذا كان عدد المداخل مساوياً لـ (2^n)، فما هو عدد خطوط المخارج؟", options: ["n", "2^n", "n^2"], answer: 0 },
+                { q: "ما هي الدارة المنطقية التي تمتلك عدة خطوط مداخل ومخرجاً وحيداً وتنقل البيانات وفق تسلسل زمني محدد؟", options: ["فك الترميز Decoder", "الناخب العكسي Demultiplexer", "دارة الناخب Multiplexer"], answer: 2 },
+                { q: "ما هو الفرق الأساسي بين الدارات التراكبية (Combinational) والدارات التتابعية (Sequential)؟", options: ["الدارات التراكبية تعتمد على إشارة الساعة فقط", "الدارات التتابعية يرتبط خرجها بحالة الدارة السابقة (عنصر ذاكرة) بالإضافة للمداخل الحالية", "الدارات التراكبية تحتوي على قلابات وسجالات دائماً"], answer: 1 },
+                { q: "ما هي آلة الحالة المنتهية (FSM) التي لا يرتبط خرجها بالدخل، بل يرتبط بالحالة الحالية للآلة فقط؟", options: ["نوع ميلي Mealy", "نوع مور Moore", "الدارات غير المتزامنة"], answer: 1 },
+                { q: "في جدول حقيقة القالب نوع (S-R)، ماذا يحدث للخرج عند تطبيق القيمة المنطقية (1) على المدخلين S و R معاً؟", options: ["يعكس الخرج السابق", "يضع الخرج على القيمة صفر", "حالة غير مسموح بها (ممنوعة)"], answer: 2 },
+                { q: "ما هو الترميز الرقمي لآلات الحالة الذي يحوي بتاً واحداً فقط على المستوى المنطقي العالي (1) في كل رمز حالة؟", options: ["الترميز الثنائي القياسي", "ترميز الواحد الساخن (One-hot encoding)", "ترميز BCD الرقمي"], answer: 1 }
+            ],
+
+            "IOS202": [
+                { q: "أي من المهام التالية لا تُعد من الوظائف الأساسية لنظام التشغيل (Operating System)؟", options: ["Memory management", "Processor management", "Resource sharing كالطابعة مثلاً"], answer: 2 },
+                { q: "ما هو الهدف الأساسي من بناء شبكات الحاسوب (Computer Network) برمجياً وعملياً؟", options: ["مشاركة المصادر والمعلومات sharing Resource & Info", "تقليل مساحة الأقراص الصلبة", "تخفيض تردد التصحيح تلقائياً"], answer: 0 },
+                { q: "أي من الأنظمة التالية يعمل على مجموعة أجهزة مترابطة ليدير المستخدمين والمشاركة وينفذ سياسات الأمان؟", options: ["Operating System عادي", "Network Operating System", "Active Directory Data Store"], answer: 1 },
+                { q: "كم عدد النسخ والإصدارات (Editions) الرئيسية لعائلة نظام التشغيل MS Windows Server 2016؟", options: ["2 editions", "4 editions", "8 editions"], answer: 1 },
+                { q: "أي من إصدارات Windows Server 2016 مخصص للمؤسسات الكبيرة ويسمح بترخيص عدد غير محدود من السيرفرات الافتراضية؟", options: ["The Standard edition", "The Datacenter edition", "Essential"], answer: 1 },
+                { q: "ما هي الفائدة التقنية والأمنية من الاعتماد على واجهة السيرفر كور (Server Core) الخالية من الواجهات الرسومية؟", options: ["زيادة استهلاك موارد العتاد الصلب", "تقليل مساحة القرص، وتقليل سطح الهجوم والـ attack surface", "إلغاء الحاجة لبروتوكول TCP/IP"], answer: 1 },
+                { q: "أي من الأدوات التالية تُستخدم برمجياً في السيرفر كور كبديل سطر أوامر موازن لـ (Server Manager)؟", options: ["Sconfig", "SCRegEdit.wsf", "MSInfo32.exe"], answer: 0 },
+                { q: "ما هي الأداة البرمجية التي توفر عرضاً شاملاً للعتاد الصلب ومكونات النظام وبيئة البرمجيات في السيرفر كور؟", options: ["Notepad.exe", "Regedit.exe", "MSInfo32.exe"], answer: 2 },
+                { q: "ما هو البروتوكول القياسي المعتمد في خدمات دليل الأكتيف دايركتوري للوصول والبحث والتعديل؟", options: ["Lightweight Directory Access Protocol (LDAP)", "X.500 Standard فقط", "Distributed File Systems (DFS)"], answer: 0 },
+                { q: "أي مما يلي لا يُعد من الميزات (Features) الأساسية التي يوفرها نظام دليل الـ AD DS؟", options: ["Centralized directory", "Single sign-on access", "Reduced patch frequency"], answer: 2 },
+                { q: "ما هو المكون المنطقي (Logical Component) في الـ AD DS الذي يمثل قائمة بالسمات العامة التي يمكن أن تمتلكها الكائنات؟", options: ["Domains", "Schema", "Forests"], answer: 1 },
+                { q: "ماذا يُقصد بالمكون المنطقي (Forests) في بنية الأكتيف دايركتوري؟", options: ["مجموعة من وحدات تحكم المجال التي تشترك بروت دومين مشترك", "تجمعات من الدومينز التي تشترك في AD DS موحد وعام", "تجمعات الكائنات بناءً على مواقعها الفيزيائية"], answer: 1 },
+                { q: "أي من مكونات الـ AD DS المنطقية يُستخدم لتنظيم العناصر وتأمينها بشكل انتقائي ويشبه عمل المجلدات؟", options: ["OUs (Organizational Units)", "Sites", "Domains"], answer: 0 },
+                { q: "ما هو الملف الفيزيائي الأساسي الذي يتكون منه مخزن بيانات الأكتيف دايركتوري (AD DS Data Store)؟", options: ["Ntds.dit", "imsmanifest.xml", "Global.catalog"], answer: 0 },
+                { q: "أين يتم تخزين ملف قاعدة بيانات الأكتيف دايركتوري بشكل افتراضي على الدومين كونترولر؟", options: ["في مجلد المانيفست الرئيسي", "في مجلد %SystemRoot%NTDS", "في مجلد الـ System32 مباشرة"], answer: 1 },
+                { q: "ما هي الوظيفة الأساسية لسيرفرات الكتالوج العام (Global Catalog Servers) في الغابة؟", options: ["تعديل سياسات الأمان الفيزيائية", "تسريع عمليات البحث عن الكائنات المرتبطة بوحدات تحكم المجال الأخرى في الغابة", "نسخ التحديثات يدوياً فقط"], answer: 1 },
+                { q: "تتميز نسخة الـ Global Catalog المستضافة في السيرفرات بأنها نسخة:", options: ["كاملة وقابلة للتعديل والكتابة", "جزئية وقابلة للقراءة فقط Read-only", "مخفية ومحاطة بجدار حماية"], answer: 1 },
+                { q: "ما هو السيرفر الذي تمت ترقيته وتثبيت دور الـ AD DS عليه ليستضيف مخزن الدليل ويقدم خدمات المصادقة؟", options: ["Read-only domain controller (RODC)", "Domain Controller Server", "Exchange Server"], answer: 1 },
+                { q: "ما هو نموذج النسخ (Replication Model) المعتمد تلقائياً بين وحدات الدومين كونترولر لضمان تماثل البيانات؟", options: ["Multimaster replication model نموذج النسخ المتعدد المتماثل", "Single master replication", "Manual replication model"], answer: 0 },
+                { q: "أي من أنواع العلاقات الثنائية (Trusts) يمتد وراء النطاقين ليشمل نطاقات أخرى موثوقة في الغابة؟", options: ["Directional ثقة مباشرة", "Transitive ثقة متعدية", "Contiguous namespace"], answer: 1 },
+                { q: "ما هو الكائن (Object) في الدليل الذي يستخدم لتعيين عناوين البريد الإلكتروني للمستعملين الخارجيين ولا يمكنه الوصول للشبكة؟", options: ["User", "Contacts", "Computers"], answer: 1 },
+                { q: "ما هو الفرق البرمجي بين مجموعات التوزيع (Distribution groups) ومجموعات الأمان (Security groups)؟", options: ["التوزيع لتعيين الصلاحيات والأمان لإنشاء قوائم الإيميل", "مجموعات التوزيع تُستخدم لإنشاء قوائم البريد الإلكتروني، ومجموعات الأمان لتعيين الحقوق والصلاحيات للمصادر المشتركة", "لا يوجد فرق بينهما في نظام ويندوز"], answer: 1 },
+                { q: "إذا تم وضع مستخدم (User) ما في مجموعة Backup Operators، فهل يستطيع عمل نسخة احتياطية (Backup)؟", options: ["نعم يستطيع ذلك تلقائياً دون أن يكون عضواً في مجموعة الأدمنز حكماً", "لا، يجب أن يكون من الأدمنز أيضاً ليعمل الباك أب", "لا يستطيع عمل باك أب إلا بعد تعديل السكيما"], answer: 0 },
+                { q: "أي من المسؤوليات الإدارية في الـ Built-in مجموعات يكون مسؤولاً عن صيانة وإيصال البيانات المخزنة على السيرفرات ومحطات العمل؟", options: ["مسؤولو الخدمة Service administrators", "مسؤولو البيانات Data administrators", "Schema Admins"], answer: 1 },
+                { q: "ما هي أداة سطر الأوامر المخصصة في ويندوز سيرفر لتنظيف البيانات الوصفية (Metadata cleanup) وإدارة أقسام الدليل؟", options: ["dsmgmt", "Sconfig", "Regedit"], answer: 0 },
+                { q: "ما الذي يترتب برمجياً على وضع قاعدة تعيين المستويات الوظيفية (Functional Levels) في النطاقات؟", options: ["لا يمكنك تعيين المستوى الوظيفي للمجال (Domain) إلى قيمة أقل من المستوى الوظيفي للغابة (Forest)", "لا يمكنك تعيين المستوى الوظيفي للمجال إلى قيمة أعلى من الغابة", "تؤثر المستويات الوظيفية مباشرة على أنظمة تشغيل محطات العمل"], answer: 0 },
+                { q: "كم عدد الأدوار الرئيسية الخمسة المعروفة بـ (FSMO Roles) المصممة لضمان الاتساق والقضاء على التعارض؟", options: ["3 أدوار", "5 أدوار", "8 أدوار"], answer: 1 },
+                { q: "ما هو دور الـ FSMO المسؤل على مستوى كامل الغابة (Forest Level) عن إجراء التحديثات والتعديلات على سكيما الدليل؟", options: ["Domain Naming Master", "Schema Master", "RID Master"], answer: 1 },
+                { q: "أي من أدوار الـ FSMO يكون مسؤولاً برمجياً عن مزامنة الوقت (Synchronize Time) بين كافة أجهزة المؤسسة؟", options: ["PDC Emulator", "Infrastructure Master", "RID Master"], answer: 0 },
+                { q: "ما هو دور الـ FSMO المسؤول على مستوى الدومين عن تحديث كود الـ SID والاسم المميز للكائن referenced؟", options: ["Schema Master", "Domain Naming Master", "Infrastructure Master"], answer: 2 }
+            ],
+
+
+        };
+
+        const subjectNames = {
+            "GBS102": "تحضير السيرة المهنية",
+            "IPG101": "مقدمة في البرمجة",
+            "IPG202": "البرمجة الإجرائية",
+            "IPG203": "التصميم والبرمجة غرضية التوجه",
+            "GBS103": "مقدمة في التعلم الإلكتروني",
+            "IWB201": "تصميم مواقع الويب",
+            "IIS202": "نظم المعلومات الإدارية",
+            "GBS101": "مهارات الحاسوب",
+            "INT101": "مقدمة بالشبكات",
+            "GDE101": "إلكترونيات رقمية",
+            "GMA101": "التحليل الرياضي",
+            "IIS101": "مقدمة في نمذجة المعطيات",
+            "IPG101": "مقدمة في البرمجة",
+            "IOS201": "نظم التشغيل الشبكية",
+            "IIS303": "إدارة قواعد بيانات MS-SQL Server",
+            "IOS203": "منصة لينوكس",
+            "IPG204": "برمجة التطبيقات النقّالة",
+            "IPG201": "البرمجة المقادة بالأحداث",
+            "IOS202": "منصة ويندوز",
+            "IIS203": "إدارة قواعد بيانات Oracle",
+            "IOS101": "مقدمة في نظم التشغيل",
+            "GBS102": "مهارات التواصل",
+            "ENGLISH L5": "الانجليزية المستوى الخامس",
+            "ENGLISH L4": " الانجليزية المستوى الرابع",
+            "ENGLISH L3": "الانجليزية المستوى الثالث",
+            "ENGLISH L2": " الانجليزية المستوى الثاني",
+            "ENGLISH L1":"الانجليزية المستوى الاول",
+            "IWB101": "تقانات التجارة الإلكترونية "
+         
+
+        };
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function buildSubjectCards() {
+            const gridContainer = document.getElementById('subjects-grid');
+            gridContainer.innerHTML = '';
+
+            Object.keys(questionsBank).forEach(code => {
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.innerHTML = `
+                                                    <h3>${code}</h3>
+                                                    <p>${subjectNames[code] || 'مادة تخصصية'}</p>
+                                                    <button class="btn-select" onclick="startQuiz('${code}')">دخول الاختبار</button>`;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        buildSubjectCards();
+
+        let currentQuestions = [];
+
+        function startQuiz(subjectCode) {
+            currentQuestions = questionsBank[subjectCode];
+            const subjectTitleElement = document.getElementById('subject-title');
+            const questionsContainer = document.getElementById('questions-container');
+            const resultBox = document.getElementById('result');
+            const submitBtn = document.getElementById('submit-btn');
+
+            submitBtn.style.display = 'block';
+            resultBox.style.display = 'none';
+            questionsContainer.innerHTML = '';
+            subjectTitleElement.innerText = `${subjectCode} - ${subjectNames[subjectCode] || ''}`;
+
+            currentQuestions.forEach((item, index) => {
+                const questionBlock = document.createElement('div');
+                questionBlock.className = 'question-block';
+
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.innerText = `${index + 1}. ${item.q}`;
+                questionBlock.appendChild(questionText);
+
+                const optionsList = document.createElement('ul');
+                optionsList.className = 'options-list';
+
+                item.options.forEach((option, optIndex) => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                                                       <label id="label-q${index}-o${optIndex}">
+                                                        <input type="radio" name="question${index}" value="${optIndex}" required>
+                                                          <span>${option}</span>
+                                                          </label>
+                                                         `;
+                    optionsList.appendChild(li);
+                });
+                questionBlock.appendChild(optionsList);
+                questionsContainer.appendChild(questionBlock);
+            });
+            navigateTo('page-quiz');
+        }
+
+        document.getElementById('quiz-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            let score = 0;
+
+            currentQuestions.forEach((item, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const correctAnswerIndex = item.answer;
+
+                document.querySelectorAll(`input[name="question${index}"]`).forEach(input => {
+                    input.disabled = true;
+                });
+
+                const correctLabel = document.getElementById(`label-q${index}-o${correctAnswerIndex}`);
+                if (correctLabel) {
+                    correctLabel.classList.add('correct-answer');
+                }
+
+                if (selectedOption) {
+                    const userSelectedIndex = parseInt(selectedOption.value);
+                    if (userSelectedIndex === correctAnswerIndex) {
+                        score++;
+                    } else {
+                        const wrongLabel = document.getElementById(`label-q${index}-o${userSelectedIndex}`);
+                        if (wrongLabel) {
+                            wrongLabel.classList.add('wrong-answer');
+                        }
+                    }
+                }
+            });
+
+            const resultBox = document.getElementById('result');
+            document.getElementById('submit-btn').style.display = 'none';
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `لقد أنهيت الاختبار.<br>نتيجتك هي: <b style="font-size:24px; color: #2e7d32;">${score}</b> من أصل <b>${currentQuestions.length}</b>`;
+        });
+    </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <style>
+        .corner-image {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 128px;
+            height: auto;
+        }
+    </style>
+
+</head>
+<body>
+    <img src="https://th.bing.com/th/id/OIP.6AOa6u4dObccTY3_4bHJCwAAAA?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="tic" class="corner-image">
+    <h1>TIC</h1>
+
+</body>
+</html>
+<div class="calculator-box">
+    <h2>حاسبة المحصلة النهائية</h2>
+
+    <div class="input-group">
+        <label for="examGrade"> نتيجة الامتحان</label>
+        <input type="number" id="examGrade" placeholder=" علامة الامتحان">
+    </div>
+
+    <div class="input-group">
+        <label for="jobGrade"> علامة الوظيفة</label>
+        <input type="number" id="jobGrade" placeholder="علامة الوظيفة">
+    </div>
+
+    <button class="calc-btn" onclick="calculateFourBoxes()">احسب النتيجة</button>
+
+    <div class="input-group" style="margin-top: 20px;">
+        <label for="finalScoreBox"> المجموع</label>
+        <input type="text" id="finalScoreBox" placeholder="النتيجة تظهر هنا" readonly style="background-color: #eec; font-weight: bold; text-align: center;">
+    </div>
+
+    <div class="input-group">
+        <label for="statusNoticeBox">النتيجة</label>
+        <input type="text" id="statusNoticeBox" placeholder="الإشعار يظهر هنا" readonly style="font-weight: bold; text-align: center;">
+    </div>
+</div>
+
+<script>
+    function calculateFourBoxes() {
+        let exam = parseFloat(document.getElementById('examGrade').value);
+        let job = parseFloat(document.getElementById('jobGrade').value);
+        let scoreBox = document.getElementById('finalScoreBox');
+        let noticeBox = document.getElementById('statusNoticeBox');
+
+        if (isNaN(exam) || isNaN(job)) {
+            alert("لا يجب ان يكون المربع خالي!");
+            return;
+        }
+
+        let total = (exam * 0.75) + (job * 0.25);
+        total = Math.round(total * 100) / 100;
+
+        scoreBox.value = total;
+
+        if (total >= 60) {
+            noticeBox.value = "ناجح";
+            noticeBox.style.color = "white";
+            noticeBox.style.backgroundColor = "#24CC3D";
+        }
+        else if (total >= 58 && total < 60) {
+            noticeBox.value = "ناجح مع علامات مساعدة";
+            noticeBox.style.color = "orange";
+            noticeBox.style.backgroundColor = "#fef9e7";
+        }
+        else {
+            noticeBox.value = "راسب";
+            noticeBox.style.color = "white";
+            noticeBox.style.backgroundColor = "#E60A2B";
+        }
+    }
+</script>
+<header style="display: flex; align-items: center; justify-content: flex-start; gap: 15px; padding: 10px; direction: rtl;">
+    <a href="https://najah23-svu-ai-reg-helper.hf.space" target="_blank" title="SVU_AI">
+        <img src="file:///C:/Users/nana3/OneDrive/Desktop/free-computer-icon-ETmnDG_YiO49.webp"
+             alt="دليل الطالب للتسجيل باستخدام الذكاء الاصطناعي"
+             style="width: 130px; height: 150px; object-fit: contain; display: inline-block; vertical-align: middle;">
+    </a>
+
+</header>
